@@ -1,8 +1,7 @@
-using Unity.AI.Navigation.LowLevel;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputManager : MonoBehaviour, InputSystem_Actions.IPlayerActions
+public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActions
 {
     private InputSystem_Actions InputSystemActions;                  
     private InputSystem_Actions.PlayerActions PlayerActions;   
@@ -11,6 +10,9 @@ public class InputManager : MonoBehaviour, InputSystem_Actions.IPlayerActions
     {  get; private set; }
 
     public Vector2 LookValues
+    { get; private set; }
+
+    public bool IsSprintPressed
     { get; private set; }
 
     private void Awake()
@@ -33,19 +35,6 @@ public class InputManager : MonoBehaviour, InputSystem_Actions.IPlayerActions
     private void OnDisable()
     {
         PlayerActions.Disable();
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        // Debug.Log($"MovementValues: {MovementValues[0]}, {MovementValues[1]}");
-        Debug.Log($"LookValues: {LookValues[0]}, {LookValues[1]}");
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -89,7 +78,14 @@ public class InputManager : MonoBehaviour, InputSystem_Actions.IPlayerActions
 
     public void OnSprint(InputAction.CallbackContext context)
     {
-
+        if (context.started)
+        {
+            IsSprintPressed = true;
+        }
+        else if (context.canceled)
+        {
+            IsSprintPressed = false;
+        }
     }
 
     public void OnPrevious(InputAction.CallbackContext context)
