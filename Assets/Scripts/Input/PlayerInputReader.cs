@@ -39,22 +39,14 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (context.started || context.canceled)
-        {
-            Vector2 value = context.ReadValue<Vector2>();
-
-            MovementValues = new Vector2(value[0], value[1]);
-        }
+        Vector2 value = context.ReadValue<Vector2>();
+        MovementValues = new Vector2(value[0], value[1]);
     }
 
     public void OnLook(InputAction.CallbackContext context)
     {
-        if (context.started || context.canceled)
-        {
-            Vector2 value = context.ReadValue<Vector2>();
-
-            LookValues = new Vector2(value[0], value[1]);
-        }
+        Vector2 value = context.ReadValue<Vector2>();
+        LookValues = new Vector2(value[0], value[1]);
     }
 
     public void OnAttack(InputAction.CallbackContext context)

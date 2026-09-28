@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df77d8e289e94b84fb15ca5841ed9608, type: 3}
   m_Name: PlayerCharacterValues
   m_EditorClassIdentifier: Assembly-CSharp::CharacterValues
-  <WalkSpeed>k__BackingField: 1
+  <WalkSpeed>k__BackingField: 5
+  <RunSpeed>k__BackingField: 10

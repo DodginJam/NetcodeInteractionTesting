@@ -38,7 +38,7 @@ public class CharacterStateController : BaseStateController
         MovementStates.UpdateCurrentState(this);
         ActionStates.UpdateCurrentState(this);
 
-        Debug.Log($"Movement State: {MovementStates.CurrentState.ToString()}");
+        // Debug.Log($"Movement State: {MovementStates.CurrentState.ToString()}");
     }
 
     protected override void InitialiseStates()

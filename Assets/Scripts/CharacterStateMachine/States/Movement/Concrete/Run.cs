@@ -14,24 +14,22 @@ public class Run : MovementState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        float movementValues = stateController.Input.MovementValues[0] + stateController.Input.MovementValues[1];
-        bool isMovementInputOccuring = movementValues > 0 || movementValues < 0;
-
         // Check for state transitions.
-        if (isMovementInputOccuring)
+        if (IsMovementInputOccurring(stateController))
         {
             if (!stateController.Input.IsSprintPressed)
             {
                 stateController.MovementStates.SwitchState(MovementStateManager.State.Walk, stateController);
+                return;
             }
         }
         else
         {
             stateController.MovementStates.SwitchState(MovementStateManager.State.Idle, stateController);
+            return;
         }
 
-        // Move the character to a running speed.
-        Vector3 movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]);
-        stateController.Controller.Move(movementVector * Time.deltaTime);
+        // Move the character to a walking speed.
+        MoveCharacter(stateController.Values.RunSpeed, stateController);
     }
 }
