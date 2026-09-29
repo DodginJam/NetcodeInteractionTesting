@@ -30,6 +30,8 @@ public class Run : MovementState
         }
 
         // Move the character to a walking speed.
-        MoveCharacter(stateController.Values.RunSpeed, stateController);
+        MoveCharacter(stateController.Values.RunSpeed, stateController, out Vector3 movementVector);
+
+        RotateCharacter(movementVector, stateController);
     }
 }
