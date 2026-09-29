@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,13 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
 
     public bool IsSprintPressed
     { get; private set; }
+
+    public event Action OnTapInteract;
+
+    public event Action OnHoldInteract;
+
+    public bool IsInteractionAttempting;
+
 
     private void Awake()
     {
@@ -56,8 +64,35 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
 
     public void OnInteract(InputAction.CallbackContext context)
     {
+        if (context.started)
+        {
+            IsInteractionAttempting = true;
+            return;
+        }
 
+        if (context.performed)
+        {
+            if (context.interaction is UnityEngine.InputSystem.Interactions.TapInteraction)
+            {
+                OnTapInteract?.Invoke();
+                IsInteractionAttempting = false;
+                return;
+            }
+            else if (context.interaction is UnityEngine.InputSystem.Interactions.HoldInteraction)
+            {
+                OnHoldInteract?.Invoke();
+                IsInteractionAttempting = false;
+                return;
+            }
+        }
+
+        if (context.canceled)
+        {
+            IsInteractionAttempting = false;
+            return;
+        }
     }
+
     public void OnCrouch(InputAction.CallbackContext context)
     {
 

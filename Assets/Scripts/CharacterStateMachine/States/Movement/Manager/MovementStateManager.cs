@@ -6,7 +6,8 @@ public class MovementStateManager : BaseStateManager<MovementStateManager.State,
     {
         Idle,
         Walk,
-        Run
+        Run,
+        Prevent
     }
 
     public MovementStateManager() : base()
@@ -14,5 +15,6 @@ public class MovementStateManager : BaseStateManager<MovementStateManager.State,
         States.Add(State.Idle, new Idle());
         States.Add(State.Walk, new Walk());
         States.Add(State.Run, new Run());
+        States.Add(State.Prevent, new Prevent());
     }
 }
