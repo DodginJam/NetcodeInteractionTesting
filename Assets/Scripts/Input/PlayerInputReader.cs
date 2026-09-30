@@ -16,15 +16,8 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
     public bool IsSprintPressed
     { get; private set; }
 
-    public bool TapInteract
-    { get; set; }
-
-    public bool HoldInteract
-    { get; set; }
-
-    public bool IsInteractionAttempting
-    { get; private set; }
-
+    public bool IsInteractionTapped
+    {  get; private set; }
 
     private void Awake()
     {
@@ -67,32 +60,12 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            IsInteractionAttempting = true;
-            return;
-        }
-
         if (context.performed)
         {
             if (context.interaction is UnityEngine.InputSystem.Interactions.TapInteraction)
             {
-                TapInteract = true;
-                IsInteractionAttempting = false;
-                return;
+                IsInteractionTapped = true;
             }
-            else if (context.interaction is UnityEngine.InputSystem.Interactions.HoldInteraction)
-            {
-                HoldInteract = true;
-                IsInteractionAttempting = false;
-                return;
-            }
-        }
-
-        if (context.canceled)
-        {
-            IsInteractionAttempting = false;
-            return;
         }
     }
 
@@ -126,5 +99,10 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
     public void OnNext(InputAction.CallbackContext context)
     {
 
+    }
+
+    public void ResetInteractionFlag()
+    {
+        IsInteractionTapped = false;
     }
 }

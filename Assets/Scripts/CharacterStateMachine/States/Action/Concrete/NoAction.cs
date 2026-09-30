@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class None : ActionState
+public class NoAction : ActionState
 {
     public override void OnEnter(CharacterStateController stateController)
     {
-        Debug.Log("ActionState: Entered None State");
+        // Debug.Log("ActionState: Entered NoAction State");
     }
 
     public override void OnExit(CharacterStateController stateController)
@@ -14,8 +14,9 @@ public class None : ActionState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        if (stateController.Input.IsInteractionAttempting)
+        if (stateController.Input.IsInteractionTapped == true)
         {
+            stateController.Input.ResetInteractionFlag();
             stateController.ActionStates.SwitchState(ActionStateManager.State.TryInteracting, stateController);
         }
     }

@@ -7,7 +7,10 @@ public class CharacterStateController : BaseStateController
     public PlayerInputReader Input
     { get; private set; }
 
-    public CharacterController Controller
+    public CharacterController Character
+    { get; private set; }
+
+    public InteractionController Interaction
     { get; private set; }
 
     public MovementStateManager MovementStates
@@ -18,10 +21,7 @@ public class CharacterStateController : BaseStateController
 
     private void Awake()
     {
-        Input = Utilities.FindComponentDebug<PlayerInputReader>(this);
-        Controller = Utilities.FindComponentDebug<CharacterController>(this);
-        MovementStates = new MovementStateManager();
-        ActionStates = new ActionStateManager();
+        InitialiseController();
 
         InitialiseStates();
     }
@@ -39,11 +39,21 @@ public class CharacterStateController : BaseStateController
         MovementStates.UpdateCurrentState(this);
 
         // Debug.Log($"Movement State: {MovementStates.CurrentState.ToString()}");
+        // Debug.Log($"Action State: {ActionStates.CurrentState.ToString()}");
     }
 
     protected override void InitialiseStates()
     {
-        ActionStates.SwitchState(ActionStateManager.State.None, this);
+        ActionStates.SwitchState(ActionStateManager.State.NoAction, this);
         MovementStates.SwitchState(MovementStateManager.State.Idle, this);
+    }
+
+    protected override void InitialiseController()
+    {
+        Input = Utilities.FindComponentDebug<PlayerInputReader>(this);
+        Character = Utilities.FindComponentDebug<CharacterController>(this);
+        Interaction = Utilities.FindComponentDebug<InteractionController>(this);
+        MovementStates = new MovementStateManager();
+        ActionStates = new ActionStateManager();
     }
 }

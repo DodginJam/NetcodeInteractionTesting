@@ -10,5 +10,5 @@ public abstract class BaseStateController : MonoBehaviour
 
     protected abstract void InitialiseStates();
 
-
+    protected abstract void InitialiseController();
 }

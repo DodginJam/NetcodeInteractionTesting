@@ -21,7 +21,7 @@ public abstract class MovementState : BaseState
         movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]).normalized;
         // Debug.Log($"Movement Vector: {movementVector[0]},{movementVector[1]}, {movementVector[2]}");
 
-        stateController.Controller.Move(Time.deltaTime * movementSpeedValue * movementVector);
+        stateController.Character.Move(Time.deltaTime * movementSpeedValue * movementVector);
     }
 
     /// <summary>
@@ -33,6 +33,6 @@ public abstract class MovementState : BaseState
     {
         Quaternion targetRotation = Quaternion.LookRotation(movementVector);
 
-        stateController.Controller.transform.rotation = Quaternion.RotateTowards(stateController.transform.rotation, targetRotation, stateController.Values.RotationSpeed * Time.deltaTime);
+        stateController.Character.transform.rotation = Quaternion.RotateTowards(stateController.transform.rotation, targetRotation, stateController.Values.RotationSpeed * Time.deltaTime);
     }
 }
