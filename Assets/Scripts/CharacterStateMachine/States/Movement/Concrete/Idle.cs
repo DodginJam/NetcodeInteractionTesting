@@ -1,8 +1,10 @@
+using UnityEngine;
+
 public class Idle : MovementState
 {
     public override void OnEnter(CharacterStateController stateController)
     {
-
+        Debug.Log("MovementState: Entered Idle State");
     }
 
     public override void OnExit(CharacterStateController stateController)

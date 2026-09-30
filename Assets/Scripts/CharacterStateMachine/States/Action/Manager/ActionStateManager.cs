@@ -5,14 +5,16 @@ public class ActionStateManager : BaseStateManager<ActionStateManager.State, Act
     public enum State
     {
         None,
-        Interacting,
-        Carrying
+        TryInteracting,
+        Carry,
+        Loaded
     }
 
     public ActionStateManager() : base()
     {
         States.Add(State.None, new None());
-        States.Add(State.Interacting, new Interact());
-        States.Add(State.Carrying, new Carry());
+        States.Add(State.TryInteracting, new TryInteract());
+        States.Add(State.Carry, new Carry());
+        States.Add(State.Loaded, new Loaded());
     }
 }

@@ -35,15 +35,15 @@ public class CharacterStateController : BaseStateController
     // Update is called once per frame
     void Update()
     {
-        MovementStates.UpdateCurrentState(this);
         ActionStates.UpdateCurrentState(this);
+        MovementStates.UpdateCurrentState(this);
 
         // Debug.Log($"Movement State: {MovementStates.CurrentState.ToString()}");
     }
 
     protected override void InitialiseStates()
     {
-        MovementStates.SwitchState(MovementStateManager.State.Idle, this);
         ActionStates.SwitchState(ActionStateManager.State.None, this);
+        MovementStates.SwitchState(MovementStateManager.State.Idle, this);
     }
 }

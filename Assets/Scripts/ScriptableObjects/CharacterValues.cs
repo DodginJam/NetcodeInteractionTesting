@@ -10,4 +10,8 @@ public class CharacterValues : ScriptableObject
     [field: SerializeField]
     public float RunSpeed
     { get; private set; } = 1.5f;
+
+    [field: SerializeField]
+    public float RotationSpeed
+    { get; private set; } = 100f;
 }

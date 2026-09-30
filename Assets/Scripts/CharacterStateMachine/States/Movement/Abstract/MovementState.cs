@@ -31,7 +31,8 @@ public abstract class MovementState : BaseState
     /// <param name="stateController"></param>
     protected virtual void RotateCharacter(Vector3 movementVector, CharacterStateController stateController)
     {
-        stateController.Controller.transform.rotation = Quaternion.LookRotation(movementVector, Vector3.up);
+        Quaternion targetRotation = Quaternion.LookRotation(movementVector);
 
+        stateController.Controller.transform.rotation = Quaternion.RotateTowards(stateController.transform.rotation, targetRotation, stateController.Values.RotationSpeed * Time.deltaTime);
     }
 }

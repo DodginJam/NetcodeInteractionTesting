@@ -16,11 +16,14 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
     public bool IsSprintPressed
     { get; private set; }
 
-    public event Action OnTapInteract;
+    public bool TapInteract
+    { get; set; }
 
-    public event Action OnHoldInteract;
+    public bool HoldInteract
+    { get; set; }
 
-    public bool IsInteractionAttempting;
+    public bool IsInteractionAttempting
+    { get; private set; }
 
 
     private void Awake()
@@ -74,13 +77,13 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
         {
             if (context.interaction is UnityEngine.InputSystem.Interactions.TapInteraction)
             {
-                OnTapInteract?.Invoke();
+                TapInteract = true;
                 IsInteractionAttempting = false;
                 return;
             }
             else if (context.interaction is UnityEngine.InputSystem.Interactions.HoldInteraction)
             {
-                OnHoldInteract?.Invoke();
+                HoldInteract = true;
                 IsInteractionAttempting = false;
                 return;
             }
