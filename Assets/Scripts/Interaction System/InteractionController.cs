@@ -10,7 +10,7 @@ public class InteractionController : MonoBehaviour
     /// Returns whether the interaction was successful.
     /// </summary>
     /// <returns></returns>
-    public bool TryInteract(out IInteractive interactiveFound)
+    public bool FindInteractiveObject(out IInteractive interactiveFound)
     {
         interactiveFound = null;
 

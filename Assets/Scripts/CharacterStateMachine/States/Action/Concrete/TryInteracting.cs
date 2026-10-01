@@ -15,9 +15,14 @@ public class TryInteracting : ActionState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        if (stateController.Interaction.TryInteract(out IInteractive interactiveFound))
+        if (stateController.Interaction.FindInteractiveObject(out IInteractive interactiveFound))
         {
-            interactiveFound.OnInteract(stateController.Interaction);
+            interactiveFound.Interact(stateController.Interaction);
+            Debug.Log("Interaction Found");
+        }
+        else
+        {
+            Debug.Log("No Interaction To Be Found");
         }
 
         stateController.ActionStates.SwitchState(ActionStateManager.State.NoAction, stateController);

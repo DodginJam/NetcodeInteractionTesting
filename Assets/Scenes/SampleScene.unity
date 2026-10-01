@@ -151,6 +151,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d652655d52f018e41b4431ca728037ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  <BaseMaterial>k__BackingField: {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
+  <HighlightMaterial>k__BackingField: {fileID: 2100000, guid: 302d9bcd6412c8b4d8ab13f153f0e68b, type: 2}
+  <SelectedMaterial>k__BackingField: {fileID: 2100000, guid: c2a6cb347473b8740aed4351df7732eb, type: 2}
 --- !u!65 &16545111
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -197,7 +200,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -276,6 +279,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d652655d52f018e41b4431ca728037ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  <BaseMaterial>k__BackingField: {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
+  <HighlightMaterial>k__BackingField: {fileID: 2100000, guid: 302d9bcd6412c8b4d8ab13f153f0e68b, type: 2}
+  <SelectedMaterial>k__BackingField: {fileID: 2100000, guid: c2a6cb347473b8740aed4351df7732eb, type: 2}
 --- !u!65 &54844522
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -322,7 +328,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -901,7 +907,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -960,6 +966,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d652655d52f018e41b4431ca728037ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  <BaseMaterial>k__BackingField: {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
+  <HighlightMaterial>k__BackingField: {fileID: 2100000, guid: 302d9bcd6412c8b4d8ab13f153f0e68b, type: 2}
+  <SelectedMaterial>k__BackingField: {fileID: 2100000, guid: c2a6cb347473b8740aed4351df7732eb, type: 2}
 --- !u!1 &412811473
 GameObject:
   m_ObjectHideFlags: 0
@@ -1332,6 +1341,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d652655d52f018e41b4431ca728037ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  <BaseMaterial>k__BackingField: {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
+  <HighlightMaterial>k__BackingField: {fileID: 2100000, guid: 302d9bcd6412c8b4d8ab13f153f0e68b, type: 2}
+  <SelectedMaterial>k__BackingField: {fileID: 2100000, guid: c2a6cb347473b8740aed4351df7732eb, type: 2}
 --- !u!65 &1637928312
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1378,7 +1390,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 1624441bff5548f4480ce0287c333ca6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
