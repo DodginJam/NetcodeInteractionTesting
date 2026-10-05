@@ -1,23 +1,19 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class InteractionController : MonoBehaviour
 {
     [field: SerializeField]
-    public CapsuleInteractionRayCaster ForwardRayCaster
+    public Dictionary<string, CapsuleInteractionRayCaster> RayCasters
     {  get; private set; }
-
-    [field: SerializeField]
-    public CapsuleInteractionRayCaster LeftRayCaster
-    { get; private set; }
-
-    [field: SerializeField]
-    public CapsuleInteractionRayCaster RightRayCaster
-    { get; private set; }
 
     public List<IInteractive> InteractiveObjectsNearby
     { get; private set; } = new List<IInteractive>();
+
+    public List<RayCastObjectFound> RayCastFoundObjects
+    { get; private set; } = new List<RayCastObjectFound>();
 
     [field: SerializeField]
     public LayerMask LayersToCheck
@@ -25,69 +21,53 @@ public class InteractionController : MonoBehaviour
 
     private void Update()
     {
-        ForwardRayCaster.CastRay(LayersToCheck);
-        LeftRayCaster.CastRay(LayersToCheck);
-        RightRayCaster.CastRay(LayersToCheck);
+        RayCastFoundObjects.Clear();
+        InteractiveObjectsNearby.Clear();
+
+        foreach (var raycaster in RayCasters)
+        {
+            raycaster.Value.FindInteractiveObjects(LayersToCheck, RayCastFoundObjects);
+        }
+
+        RayCastFoundObjects.Sort((RayCastObjectFound obj1, RayCastObjectFound obj2) => 
+        { 
+            int priorityComparison = obj1.Priority.CompareTo(obj2.Priority); 
+
+            if (priorityComparison != 0)
+            {
+                return priorityComparison;
+            }
+            else
+            {
+                return obj1.HitInformation.distance.CompareTo(obj2.HitInformation.distance);
+            }
+        });
+
+        InteractiveObjectsNearby = RayCastFoundObjects.Select(element => element.Interactive).ToList<IInteractive>();
     }
 
     private void OnDrawGizmos()
     {
-        ForwardRayCaster.DrawRays();
-        LeftRayCaster.DrawRays();
-        RightRayCaster.DrawRays();
+        foreach (var raycaster in RayCasters)
+        {
+            raycaster.Value.DrawRays();
+        }
     }
 
     /// <summary>
-    /// Returns whether the interaction was successful.
+    /// Returns whether an object was found and provides the object that was found.
     /// </summary>
     /// <returns></returns>
-    public bool FindInteractiveObject(out IInteractive interactiveFound)
+    public bool GetNearestInteractiveObject(out IInteractive interactiveFound)
     {
         interactiveFound = null;
 
         if (InteractiveObjectsNearby != null && InteractiveObjectsNearby.Count > 0)
         {
-            interactiveFound = FindNearestInteractableObject(InteractiveObjectsNearby);
+            interactiveFound = InteractiveObjectsNearby[0];
         }
 
         return interactiveFound != null;
-    }
-
-    public void AddToObjectsNearby(IInteractive interactiveObject)
-    {
-        InteractiveObjectsNearby.Add(interactiveObject);
-    }
-
-    public void RemoveFromObjectsNearby(IInteractive interactiveObject)
-    {
-        InteractiveObjectsNearby.Remove(interactiveObject);
-    }
-
-    IInteractive FindNearestInteractableObject(List<IInteractive> interactivesList)
-    {
-        IInteractive nearestInteractiveObject = null;
-        float smallestDistance = float.MaxValue;
-
-        for (int i = 0; i < interactivesList.Count; i++)
-        {
-            float distanceToCheck = Vector3.Distance(transform.position, interactivesList[i].GetPosition());
-            if (distanceToCheck < smallestDistance)
-            {
-                nearestInteractiveObject = interactivesList[i];
-                smallestDistance = distanceToCheck;
-            }
-        }
-
-        return nearestInteractiveObject;
-    }
-}
-
-[Serializable]
-public class AreaInteractionRayCaster : IInteractionRayCaster
-{
-    public void CastRay(LayerMask layersToCheck)
-    {
-
     }
 }
 
@@ -114,17 +94,65 @@ public class CapsuleInteractionRayCaster : IInteractionRayCaster
     public float InteractionDistance
     { get; private set; } = 2;
 
-    public void CastRay(LayerMask layersToCheck)
+    [field: SerializeField]
+    public int Priority
+    { get; set; }
+
+    public void FindInteractiveObjects(LayerMask layersToCheck, List<RayCastObjectFound> resultingList)
     {
-        RaycastHit[] hitObjects = Physics.CapsuleCastAll(InteractionTransform.position + new Vector3(0, CapUpperOffset, 0), InteractionTransform.position + new Vector3(0, CapLowerOffset, 0), InteractionRadius, InteractionTransform.forward, InteractionDistance, layersToCheck);
+        RaycastHit[] objectsHit = RayCastAndReturnHits(layersToCheck);
 
-        for (int i = 0; i < hitObjects.Length; i++)
+        FilterRayCastHits(objectsHit, resultingList);
+    }
+
+    /// <summary>
+    /// Return the ray cast hits in a list.
+    /// </summary>
+    /// <param name="layersToCheck"></param>
+    /// <returns></returns>
+    public RaycastHit[] RayCastAndReturnHits(LayerMask layersToCheck)
+    {
+        return Physics.CapsuleCastAll(
+            InteractionTransform.position + new Vector3(0, CapUpperOffset, 0),
+            InteractionTransform.position + new Vector3(0, CapLowerOffset, 0),
+            InteractionRadius, InteractionTransform.forward, InteractionDistance,
+            layersToCheck
+            );
+    }
+
+    /// <summary>
+    /// Filter the ray cast for interactive objects and prevent duplicates.
+    /// </summary>
+    /// <param name="hits"></param>
+    /// <param name="resultingList"></param>
+    public void FilterRayCastHits(RaycastHit[] hits, List<RayCastObjectFound> resultingList)
+    {
+        for (int i = 0; i < hits.Length; i++)
         {
-            Vector3 collisionPoint = hitObjects[i].transform.position;
-            // Debug.DrawLine(InteractionTransform.position, collisionPoint, Color.yellow, Time.deltaTime);
-        }
+            RaycastHit objectToCheck = hits[i];
 
-        // Debug.Log($"Number of collisions for {this.ToString()}: {hitObjects.Length}");
+            // Filter out the objects that are not interactive.
+            if (!objectToCheck.transform.TryGetComponent<IInteractive>(out IInteractive interactive))
+            {
+                continue;
+            }
+
+            // Check that the interactive object is not already in the list before it is added to prevent duplication.
+            bool isAlreadyFound = false;
+            for (int j = 0; j < resultingList.Count; j++)
+            {
+                if (objectToCheck.transform == resultingList[j].HitInformation.transform)
+                {
+                    isAlreadyFound = true;
+                    break;
+                }
+            }
+
+            if (!isAlreadyFound)
+            {
+                resultingList.Add(new RayCastObjectFound(Priority, objectToCheck, interactive));
+            }
+        }
     }
 
     public void DrawRays()
@@ -182,5 +210,27 @@ public class CapsuleInteractionRayCaster : IInteractionRayCaster
 
 public interface IInteractionRayCaster
 {
-    public void CastRay(LayerMask layersToCheck);
+    public int Priority
+    { get; set; }
+
+    public void FindInteractiveObjects(LayerMask layersToCheck, List<RayCastObjectFound> resultingList);
+}
+
+public struct RayCastObjectFound
+{
+    public int Priority
+    { get; private set; }
+
+    public RaycastHit HitInformation
+    { get; private set; }
+
+    public IInteractive Interactive
+    { get; private set; }
+
+    public RayCastObjectFound(int priority, RaycastHit hitInformation, IInteractive interactive)
+    {
+        Priority = priority;
+        HitInformation = hitInformation;
+        Interactive = interactive;
+    }
 }

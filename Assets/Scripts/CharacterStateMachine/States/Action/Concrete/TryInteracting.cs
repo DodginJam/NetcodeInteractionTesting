@@ -15,7 +15,7 @@ public class TryInteracting : ActionState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        if (stateController.Interaction.FindInteractiveObject(out IInteractive interactiveFound))
+        if (stateController.Interaction.GetNearestInteractiveObject(out IInteractive interactiveFound))
         {
             interactiveFound.Interact(stateController.Interaction);
             Debug.Log("Interaction Found");
