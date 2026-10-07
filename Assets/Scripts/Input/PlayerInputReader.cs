@@ -44,6 +44,7 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
     public void OnMove(InputAction.CallbackContext context)
     {
         Vector2 value = context.ReadValue<Vector2>();
+        Debug.Log($"Value1: {value[0]}, Value2: {value[1]}");
         MovementValues = new Vector2(value[0], value[1]);
     }
 

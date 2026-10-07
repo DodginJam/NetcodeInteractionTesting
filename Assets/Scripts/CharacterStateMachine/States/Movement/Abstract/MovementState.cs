@@ -18,7 +18,7 @@ public abstract class MovementState : BaseState
     /// <param name="movementVector"></param>
     protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector)
     {
-        movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]).normalized;
+        movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]);
         // Debug.Log($"Movement Vector: {movementVector[0]},{movementVector[1]}, {movementVector[2]}");
 
         stateController.Character.Move(Time.deltaTime * movementSpeedValue * movementVector);
