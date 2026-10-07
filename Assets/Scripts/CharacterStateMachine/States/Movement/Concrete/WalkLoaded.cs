@@ -4,7 +4,7 @@ public class WalkLoaded : MovementState
 {
     public override void OnEnter(CharacterStateController stateController)
     {
-        // Debug.Log("MovementState: Entered WalkLoaded State");
+
     }
 
     public override void OnExit(CharacterStateController stateController)

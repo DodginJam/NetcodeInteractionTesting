@@ -4,7 +4,7 @@ public class Run : MovementState
 {
     public override void OnEnter(CharacterStateController stateController)
     {
-        // Debug.Log("MovementState: Entered Run State");
+
     }
 
     public override void OnExit(CharacterStateController stateController)
@@ -29,8 +29,8 @@ public class Run : MovementState
             return;
         }
 
-        // Move the character to a walking speed.
-        MoveCharacter(stateController.Values.RunSpeed, stateController, out Vector3 movementVector);
+        // Move the character to a running speed.
+        MoveCharacter(stateController.Values.RunSpeed, stateController, out Vector3 movementVector, true);
 
         RotateCharacter(movementVector, stateController);
     }

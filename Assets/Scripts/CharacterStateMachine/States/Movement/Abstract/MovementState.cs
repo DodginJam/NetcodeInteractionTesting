@@ -1,3 +1,5 @@
+// Ignore Spelling: normalise
+
 using UnityEngine;
 
 public abstract class MovementState : BaseState
@@ -11,14 +13,20 @@ public abstract class MovementState : BaseState
     }
 
     /// <summary>
-    /// Move the character controller at a provided speed - input is normalised.
+    /// Move the character controller at a provided speed - option to normalised movement values removes normalised input, flattening input to remove analog controller varying levels of input.
     /// </summary>
     /// <param name="movementSpeedValue"></param>
     /// <param name="stateController"></param>
     /// <param name="movementVector"></param>
-    protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector)
+    /// <param name="reNormaliseMovementValues"></param>
+    protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector, bool reNormaliseMovementValues = false)
     {
         movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]);
+
+        if (reNormaliseMovementValues)
+        {
+             movementVector.Normalize();
+        }
         // Debug.Log($"Movement Vector: {movementVector[0]},{movementVector[1]}, {movementVector[2]}");
 
         stateController.Character.Move(Time.deltaTime * movementSpeedValue * movementVector);

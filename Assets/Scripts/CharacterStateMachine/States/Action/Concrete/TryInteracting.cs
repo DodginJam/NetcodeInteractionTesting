@@ -4,8 +4,8 @@ public class TryInteracting : ActionState
 {
     public override void OnEnter(CharacterStateController stateController)
     {
-        // Debug.Log("ActionState: Entered TryInteracting State");
-        // stateController.MovementStates.SwitchState(MovementStateManager.State.Prevent, stateController);
+
+
     }
 
     public override void OnExit(CharacterStateController stateController)
@@ -26,7 +26,5 @@ public class TryInteracting : ActionState
         }
 
         stateController.ActionStates.SwitchState(ActionStateManager.State.NoAction, stateController);
-
-        // stateController.MovementStates.SwitchState(MovementStateManager.State.Idle, stateController);
     }
 }

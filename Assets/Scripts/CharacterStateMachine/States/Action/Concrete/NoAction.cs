@@ -4,7 +4,7 @@ public class NoAction : ActionState
 {
     public override void OnEnter(CharacterStateController stateController)
     {
-        // Debug.Log("ActionState: Entered NoAction State");
+
     }
 
     public override void OnExit(CharacterStateController stateController)
