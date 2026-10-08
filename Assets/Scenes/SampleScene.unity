@@ -380,7 +380,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e42d33573f9ddb047a3f504bcd3fc9bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoidManager
-  <BoidRadiusOfInteraction>k__BackingField: 20
+  <BoidRadiusOfInteraction>k__BackingField: 10
   <LineOfSightDotProduct>k__BackingField: 0.5
 --- !u!1 &46382986
 GameObject:
