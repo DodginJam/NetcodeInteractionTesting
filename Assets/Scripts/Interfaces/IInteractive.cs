@@ -1,5 +1,3 @@
-// Ignore Spelling: Deactive
-
 using System;
 using UnityEngine;
 

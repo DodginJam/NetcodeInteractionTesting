@@ -158,7 +158,7 @@ MonoBehaviour:
       <Priority>k__BackingField: 4
   <LayersToCheck>k__BackingField:
     serializedVersion: 2
-    m_Bits: 115
+    m_Bits: 627
 --- !u!143 &8140168329885807224
 CharacterController:
   m_ObjectHideFlags: 0

@@ -1,5 +1,3 @@
-// Ignore Spelling: Initialise
-
 public class ActionStateManager : BaseStateManager<ActionStateManager.State, ActionState>
 {
     public enum State

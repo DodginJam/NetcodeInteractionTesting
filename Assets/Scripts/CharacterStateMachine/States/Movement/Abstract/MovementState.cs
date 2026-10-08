@@ -1,5 +1,3 @@
-// Ignore Spelling: normalise
-
 using UnityEngine;
 
 public abstract class MovementState : BaseState
