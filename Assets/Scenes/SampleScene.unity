@@ -557,6 +557,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (19)
@@ -634,6 +638,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (3)
@@ -711,6 +719,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (2)
@@ -1291,6 +1303,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (18)
@@ -1368,6 +1384,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (14)
@@ -1557,6 +1577,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (11)
@@ -1634,6 +1658,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (13)
@@ -1760,6 +1788,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (8)
@@ -1837,6 +1869,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (6)
@@ -1914,6 +1950,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (15)
@@ -1991,6 +2031,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (5)
@@ -2180,6 +2224,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (12)
@@ -2369,6 +2417,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (7)
@@ -2446,6 +2498,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (9)
@@ -2523,6 +2579,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (16)
@@ -2600,6 +2660,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (17)
@@ -2916,6 +2980,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (1)
@@ -3021,6 +3089,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (4)
@@ -3322,6 +3394,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid (10)
@@ -3591,6 +3667,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1378437094197530896, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_Name
       value: Boid

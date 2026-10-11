@@ -24,22 +24,31 @@ public class Boid : MonoBehaviour
         Boid[] adjacentBoids = GetAdjacentBoids();
         Vector3 overallSteeringDirection = Vector3.zero;
 
+        Vector3 overallSeperationDirection = Vector3.zero;
+        Vector3 overallAllignmentDirection = Vector3.zero;
+        Vector3 overallCohesionDirection = Vector3.zero;
+
+
         foreach (Boid adjacentBoid in adjacentBoids)
         {
             Vector3 directionToBoid = adjacentBoid.transform.position - transform.position;
             float distanceToBoid = directionToBoid.magnitude;
+            Vector3 boidDirectionOfMovement = adjacentBoid.transform.forward;
 
-            float steerInfluence = GetSteeringInfluence(distanceToBoid);
             // The steering influence ratio is multiplied by the direction to the boid for the direction to turn - this is subtracted from the overall steering direction to attempt to steer away. 
-            overallSteeringDirection -= steerInfluence * directionToBoid;
+            float seperationInfluence = GetClampedNormalisedDistance(distanceToBoid, BoidManager.Instance.SeparationRadius);
+            overallSeperationDirection -= seperationInfluence * directionToBoid;
+
+            // The alignment vector is built from the forward facing direction of the nearby boids scaled by how close to this boid.
+            float allignmentInfluence = GetClampedNormalisedDistance(distanceToBoid, BoidManager.Instance.BoidRadiusOfInteraction);
+            overallAllignmentDirection += allignmentInfluence * boidDirectionOfMovement;
         }
 
-        // Prevent upwards / downwards turning.
-        overallSteeringDirection.y = 0;
-        // Further more, forward direction is added to ensure forward steering.
-        overallSteeringDirection += Vector3.ProjectOnPlane(transform.forward, Vector3.up);
-        // Steering normalised to flatten the additive steering values from all nearby boids. 
-        overallSteeringDirection.Normalize();
+        overallSeperationDirection = NormaliseSteering(overallSeperationDirection);
+        overallAllignmentDirection = NormaliseSteering(overallAllignmentDirection);
+        overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
+
+        overallSteeringDirection = ( overallSeperationDirection + overallAllignmentDirection + overallCohesionDirection).normalized;
 
         // Get the new direction to rotate towards from the overall steering vector.
         Quaternion newDirection = Quaternion.LookRotation(overallSteeringDirection);
@@ -54,9 +63,21 @@ public class Boid : MonoBehaviour
     /// </summary>
     /// <param name="distanceToBoid"></param>
     /// <returns></returns>
-    float GetSteeringInfluence(float distanceToBoid)
+    float GetClampedNormalisedDistance(float distanceToBoid, float distanceToCompare)
     {
-        return 1f - Mathf.Clamp01(distanceToBoid / BoidManager.Instance.SeparationRadius);
+        return 1f - Mathf.Clamp01(distanceToBoid / distanceToCompare);
+    }
+
+    Vector3 NormaliseSteering(Vector3 direction)
+    {
+        // Prevent upwards / downwards turning.
+        direction.y = 0;
+        // Further more, forward direction is added to ensure forward steering.
+        direction += Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+        // Steering normalised to flatten the additive steering values from all nearby boids. 
+        direction.Normalize();
+
+        return direction;
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
