@@ -34,11 +34,16 @@ public class Boid : MonoBehaviour
             overallSteeringDirection -= steerInfluence * directionToBoid;
         }
 
+        // Prevent upwards / downwards turning.
         overallSteeringDirection.y = 0;
+        // Further more, forward direction is added to ensure forward steering.
         overallSteeringDirection += Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+        // Steering normalised to flatten the additive steering values from all nearby boids. 
         overallSteeringDirection.Normalize();
 
+        // Get the new direction to rotate towards from the overall steering vector.
         Quaternion newDirection = Quaternion.LookRotation(overallSteeringDirection);
+        // Rotate the boids from its current rotation towards the new rotation based on the allowed rotation speed. 
         CharacterController.transform.rotation = Quaternion.RotateTowards(CharacterController.transform.rotation, newDirection, BoidManager.Instance.RotationSpeed * Time.deltaTime);
 
         CharacterController.Move(BoidManager.Instance.ForwardMovementSpeed * Time.deltaTime * transform.forward);
