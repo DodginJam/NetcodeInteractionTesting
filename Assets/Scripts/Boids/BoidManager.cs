@@ -19,6 +19,18 @@ public class BoidManager : MonoBehaviour
     public float LineOfSightDotProduct
     { get; private set; } = 0;
 
+    [field: SerializeField, Range(0, 20)]
+    public float ForwardMovementSpeed
+    { get; private set; } = 0;
+
+    [field: SerializeField, Range(0, 1000)]
+    public float RotationSpeed
+    { get; private set; } = 500;
+
+    [field: SerializeField, Range(0, 20)]
+    public float SeparationRadius
+    {  get; private set; } = 5;
+
     private void Awake()
     {
         if (AllBoids != null)
