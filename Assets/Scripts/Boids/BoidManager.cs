@@ -2,6 +2,7 @@
 
 using System;
 using UnityEngine;
+using UnityEngine.Internal;
 
 public class BoidManager : MonoBehaviour
 {
@@ -30,6 +31,18 @@ public class BoidManager : MonoBehaviour
     [field: SerializeField, Range(0, 20)]
     public float SeparationRadius
     {  get; private set; } = 5;
+
+    [field: SerializeField, Range(1, 10)]
+    public float SeparationSteerStrength
+    { get; private set; } = 1.0f;
+
+    [field: SerializeField, Range(1, 10)]
+    public float AlignmentSteerStrength
+    { get; private set; } = 1.0f;
+
+    [field: SerializeField, Range(1, 10)]
+    public float CohesionSteerStrength
+    { get; private set; } = 1.0f;
 
     private void Awake()
     {

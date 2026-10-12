@@ -26,7 +26,7 @@ public class Boid : MonoBehaviour
         Vector3 overallSteeringDirection = Vector3.zero;
 
         Vector3 overallSeperationDirection = Vector3.zero;
-        Vector3 overallAllignmentDirection = Vector3.zero;
+        Vector3 overallAlignmentDirection = Vector3.zero;
         Vector3 overallCohesionDirection = Vector3.zero;
 
         Vector3 averageAdjacentBoidsPosition = Vector3.zero;
@@ -44,7 +44,7 @@ public class Boid : MonoBehaviour
 
             // The alignment vector is built from the forward facing direction of the nearby boids scaled by how close to this boid.
             float allignmentInfluence = GetClampedNormalisedDistance(distanceToBoid, BoidManager.Instance.BoidRadiusOfInteraction);
-            overallAllignmentDirection += allignmentInfluence * boidDirectionOfMovement;
+            overallAlignmentDirection += allignmentInfluence * boidDirectionOfMovement;
 
             // The cohesion vector is built from the average position of all the boids visible to the boid.
             averageAdjacentBoidsPosition += boidPosition;
@@ -59,10 +59,14 @@ public class Boid : MonoBehaviour
         }
 
         overallSeperationDirection = NormaliseSteering(overallSeperationDirection);
-        overallAllignmentDirection = NormaliseSteering(overallAllignmentDirection);
+        overallAlignmentDirection = NormaliseSteering(overallAlignmentDirection);
         overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
 
-        overallSteeringDirection = (overallSeperationDirection + overallAllignmentDirection + overallCohesionDirection).normalized;
+        overallSteeringDirection = (
+            (overallSeperationDirection * BoidManager.Instance.SeparationSteerStrength) + 
+            (overallAlignmentDirection * BoidManager.Instance.AlignmentSteerStrength) + 
+            (overallCohesionDirection * BoidManager.Instance.CohesionSteerStrength)
+            ).normalized;
 
         // Get the new direction to rotate towards from the overall steering vector.
         Quaternion newDirection = Quaternion.LookRotation(overallSteeringDirection);
@@ -111,9 +115,9 @@ public class Boid : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        if (BoidManager.Instance != null)
+        if (BoidManager.Instance != null && BoidManager.Instance.AllBoids[0] == this)
         {
-/*
+
             float angleFromCentre = Mathf.Acos(BoidManager.Instance.LineOfSightDotProduct) * Mathf.Rad2Deg;
 
             Vector3 direction = Quaternion.Euler(0, angleFromCentre, 0) * transform.forward;
@@ -130,7 +134,7 @@ public class Boid : MonoBehaviour
             // Draw Radius of Boid Separation
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, BoidManager.Instance.SeparationRadius);
-*/
+
         }
     }
 
