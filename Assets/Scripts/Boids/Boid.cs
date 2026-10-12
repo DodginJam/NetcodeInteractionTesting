@@ -22,18 +22,21 @@ public class Boid : MonoBehaviour
     void Update()
     {
         Boid[] adjacentBoids = GetAdjacentBoids();
+
         Vector3 overallSteeringDirection = Vector3.zero;
 
         Vector3 overallSeperationDirection = Vector3.zero;
         Vector3 overallAllignmentDirection = Vector3.zero;
         Vector3 overallCohesionDirection = Vector3.zero;
 
+        Vector3 averageAdjacentBoidsPosition = Vector3.zero;
 
         foreach (Boid adjacentBoid in adjacentBoids)
         {
             Vector3 directionToBoid = adjacentBoid.transform.position - transform.position;
             float distanceToBoid = directionToBoid.magnitude;
             Vector3 boidDirectionOfMovement = adjacentBoid.transform.forward;
+            Vector3 boidPosition = adjacentBoid.transform.position;
 
             // The steering influence ratio is multiplied by the direction to the boid for the direction to turn - this is subtracted from the overall steering direction to attempt to steer away. 
             float seperationInfluence = GetClampedNormalisedDistance(distanceToBoid, BoidManager.Instance.SeparationRadius);
@@ -42,13 +45,24 @@ public class Boid : MonoBehaviour
             // The alignment vector is built from the forward facing direction of the nearby boids scaled by how close to this boid.
             float allignmentInfluence = GetClampedNormalisedDistance(distanceToBoid, BoidManager.Instance.BoidRadiusOfInteraction);
             overallAllignmentDirection += allignmentInfluence * boidDirectionOfMovement;
+
+            // The cohesion vector is built from the average position of all the boids visible to the boid.
+            averageAdjacentBoidsPosition += boidPosition;
+        }
+
+        if (adjacentBoids.Length > 0)
+        {
+            // Get the average position of the adjacent boids.
+            averageAdjacentBoidsPosition /= adjacentBoids.Length;
+            // Add the direction to the average position of adjacent boids to the cohesion direction.
+            overallCohesionDirection += averageAdjacentBoidsPosition - transform.position;
         }
 
         overallSeperationDirection = NormaliseSteering(overallSeperationDirection);
         overallAllignmentDirection = NormaliseSteering(overallAllignmentDirection);
         overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
 
-        overallSteeringDirection = ( overallSeperationDirection + overallAllignmentDirection + overallCohesionDirection).normalized;
+        overallSteeringDirection = (overallSeperationDirection + overallAllignmentDirection + overallCohesionDirection).normalized;
 
         // Get the new direction to rotate towards from the overall steering vector.
         Quaternion newDirection = Quaternion.LookRotation(overallSteeringDirection);
