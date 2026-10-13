@@ -2,6 +2,7 @@
 
 using System;
 using UnityEngine;
+using static UnityEngine.InputSystem.OnScreen.OnScreenStick;
 
 public class Boid : MonoBehaviour
 {
@@ -21,9 +22,32 @@ public class Boid : MonoBehaviour
 
     void Update()
     {
-        Boid[] adjacentBoids = GetAdjacentBoids();
+        OnUpdate();
+    }
 
-        Vector3 overallSteeringDirection = Vector3.zero;
+    void OnUpdate()
+    {
+        // Get the direction for the boid to turn towards.
+        Vector3 newSteeringDirection = GetSteeringDirection();
+
+        // Get the new rotation based on the direction to look towards.
+        Quaternion newRotation = Quaternion.LookRotation(newSteeringDirection);
+
+        // Rotate the boids from its current rotation towards the new rotation based on the allowed rotation speed. 
+        CharacterController.transform.rotation = Quaternion.RotateTowards(CharacterController.transform.rotation, newRotation, BoidManager.Instance.RotationSpeed * Time.deltaTime);
+
+        // Move the character controller forward.
+        CharacterController.Move(BoidManager.Instance.ForwardMovementSpeed * Time.deltaTime * transform.forward);
+    }
+
+    /// <summary>
+    /// Loop over adjacent boids to calculate the overall steering direction.
+    /// </summary>
+    /// <returns></returns>
+    Vector3 GetSteeringDirection()
+    {
+        // All boids found within the boids interaction radius and within its cone o vision.
+        Boid[] adjacentBoids = GetAdjacentBoids();
 
         Vector3 overallSeperationDirection = Vector3.zero;
         Vector3 overallAlignmentDirection = Vector3.zero;
@@ -62,18 +86,15 @@ public class Boid : MonoBehaviour
         overallAlignmentDirection = NormaliseSteering(overallAlignmentDirection);
         overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
 
-        overallSteeringDirection = (
-            (overallSeperationDirection * BoidManager.Instance.SeparationSteerStrength) + 
-            (overallAlignmentDirection * BoidManager.Instance.AlignmentSteerStrength) + 
+        // The final value of steering to be returned.
+        Vector3 overallSteeringDirection = (
+            // Allow for the steering behaviors to have their strength adjusted via strength multiplier.
+            (overallSeperationDirection * BoidManager.Instance.SeparationSteerStrength) +
+            (overallAlignmentDirection * BoidManager.Instance.AlignmentSteerStrength) +
             (overallCohesionDirection * BoidManager.Instance.CohesionSteerStrength)
             ).normalized;
 
-        // Get the new direction to rotate towards from the overall steering vector.
-        Quaternion newDirection = Quaternion.LookRotation(overallSteeringDirection);
-        // Rotate the boids from its current rotation towards the new rotation based on the allowed rotation speed. 
-        CharacterController.transform.rotation = Quaternion.RotateTowards(CharacterController.transform.rotation, newDirection, BoidManager.Instance.RotationSpeed * Time.deltaTime);
-
-        CharacterController.Move(BoidManager.Instance.ForwardMovementSpeed * Time.deltaTime * transform.forward);
+        return overallSteeringDirection;
     }
 
     /// <summary>
