@@ -48,12 +48,13 @@ public class Boid : MonoBehaviour
     {
         // All boids found within the boids interaction radius and within its cone o vision.
         Boid[] adjacentBoids = GetAdjacentBoids();
+        RaycastHit[] adjacentObstacles = GetNearbyObstacles();
 
         Vector3 overallSeperationDirection = Vector3.zero;
         Vector3 overallAlignmentDirection = Vector3.zero;
         Vector3 overallCohesionDirection = Vector3.zero;
-
         Vector3 averageAdjacentBoidsPosition = Vector3.zero;
+        Vector3 overallColliderAvoidenceDirection = Vector3.zero;
 
         foreach (Boid adjacentBoid in adjacentBoids)
         {
@@ -162,6 +163,11 @@ public class Boid : MonoBehaviour
     Boid[] GetAdjacentBoids()
     {
         return Array.FindAll(BoidManager.Instance.AllBoids, ValidateBoidForInteraction);
+    }
+
+    RaycastHit[] GetNearbyObstacles()
+    {
+        return Physics.SphereCastAll(transform.position, BoidManager.Instance.BoidRadiusOfInteraction, Vector3.up, 0.00001f, BoidManager.Instance.ObstacleLayers);
     }
 
     bool ValidateBoidForInteraction(Boid boid)

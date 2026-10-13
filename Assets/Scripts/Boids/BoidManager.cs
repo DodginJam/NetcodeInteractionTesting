@@ -44,6 +44,10 @@ public class BoidManager : MonoBehaviour
     public float CohesionSteerStrength
     { get; private set; } = 1.0f;
 
+    [field: SerializeField]
+    public LayerMask ObstacleLayers
+    {  get; private set; }
+
     private void Awake()
     {
         if (AllBoids != null)
