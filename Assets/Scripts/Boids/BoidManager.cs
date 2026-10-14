@@ -12,23 +12,23 @@ public class BoidManager : MonoBehaviour
     public Boid[] AllBoids
     { get; set; }
 
-    [field: SerializeField, Range(0, 20)]
+    [field: SerializeField, Range(0, 20), Header("Sensors")]
     public float BoidRadiusOfInteraction
-    { get; private set; }
+    { get; private set; } = 10;
 
     [field: SerializeField, Range(-1, 1)]
-    public float LineOfSightDotProduct
-    { get; private set; } = 0;
+    public float ConeOfVisionDotProduct
+    { get; private set; } = -0.75f;
 
-    [field: SerializeField, Range(0, 20)]
+    [field: SerializeField, Range(0, 20), Header("Movement")]
     public float ForwardMovementSpeed
-    { get; private set; } = 0;
+    { get; private set; } = 15;
 
     [field: SerializeField, Range(0, 1000)]
     public float RotationSpeed
-    { get; private set; } = 500;
+    { get; private set; } = 800;
 
-    [field: SerializeField, Range(0, 20)]
+    [field: SerializeField, Range(0, 20), Header("Separation")]
     public float SeparationRadius
     {  get; private set; } = 5;
 
@@ -36,12 +36,16 @@ public class BoidManager : MonoBehaviour
     public float SeparationSteerStrength
     { get; private set; } = 1.0f;
 
-    [field: SerializeField, Range(0, 1)]
+    [field: SerializeField, Range(0, 1), Header("Alignment")]
     public float AlignmentSteerStrength
     { get; private set; } = 1.0f;
 
-    [field: SerializeField, Range(0, 1)]
+    [field: SerializeField, Range(0, 1), Header("Cohesion")]
     public float CohesionSteerStrength
+    { get; private set; } = 1.0f;
+
+    [field: SerializeField, Range(0, 1), Header("Collision Avoidance")]
+    public float ColliderAvoidanceSteerStrength
     { get; private set; } = 1.0f;
 
     [field: SerializeField]

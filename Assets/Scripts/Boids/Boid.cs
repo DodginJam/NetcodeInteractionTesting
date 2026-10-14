@@ -48,7 +48,7 @@ public class Boid : MonoBehaviour
     {
         // All boids found within the boids interaction radius and within its cone o vision.
         Boid[] adjacentBoids = GetAdjacentBoids();
-        RaycastHit[] adjacentObstacles = GetNearbyObstacles();
+        Collider[] adjacentObstaclesHits = GetNearbyObstaclesHits();
 
         Vector3 overallSeperationDirection = Vector3.zero;
         Vector3 overallAlignmentDirection = Vector3.zero;
@@ -83,16 +83,33 @@ public class Boid : MonoBehaviour
             overallCohesionDirection += averageAdjacentBoidsPosition - transform.position;
         }
 
+        foreach (Collider collider in adjacentObstaclesHits)
+        {
+            Vector3 pointToAvoid = collider.ClosestPoint(transform.position);
+            Vector3 directionToHit = pointToAvoid - transform.position;
+            float distanceToHit = directionToHit.magnitude;
+
+            if (BoidManager.Instance.AllBoids[0] == this)
+            {
+                Debug.DrawLine(pointToAvoid, transform.position);
+            }
+
+            float avoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SeparationRadius);
+            overallColliderAvoidenceDirection -= avoidenceInfluence * directionToHit;
+        }
+
         overallSeperationDirection = NormaliseSteering(overallSeperationDirection);
         overallAlignmentDirection = NormaliseSteering(overallAlignmentDirection);
         overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
+        overallColliderAvoidenceDirection = NormaliseSteering(overallColliderAvoidenceDirection);
 
         // The final value of steering to be returned.
         Vector3 overallSteeringDirection = (
             // Allow for the steering behaviors to have their strength adjusted via strength multiplier.
             (overallSeperationDirection * BoidManager.Instance.SeparationSteerStrength) +
             (overallAlignmentDirection * BoidManager.Instance.AlignmentSteerStrength) +
-            (overallCohesionDirection * BoidManager.Instance.CohesionSteerStrength)
+            (overallCohesionDirection * BoidManager.Instance.CohesionSteerStrength) +
+            (overallColliderAvoidenceDirection * BoidManager.Instance.ColliderAvoidanceSteerStrength)
             ).normalized;
 
         return overallSteeringDirection;
@@ -140,7 +157,7 @@ public class Boid : MonoBehaviour
         if (BoidManager.Instance != null && BoidManager.Instance.AllBoids[0] == this)
         {
 
-            float angleFromCentre = Mathf.Acos(BoidManager.Instance.LineOfSightDotProduct) * Mathf.Rad2Deg;
+            float angleFromCentre = Mathf.Acos(BoidManager.Instance.ConeOfVisionDotProduct) * Mathf.Rad2Deg;
 
             Vector3 direction = Quaternion.Euler(0, angleFromCentre, 0) * transform.forward;
 
@@ -165,9 +182,10 @@ public class Boid : MonoBehaviour
         return Array.FindAll(BoidManager.Instance.AllBoids, ValidateBoidForInteraction);
     }
 
-    RaycastHit[] GetNearbyObstacles()
+    Collider[] GetNearbyObstaclesHits()
     {
-        return Physics.SphereCastAll(transform.position, BoidManager.Instance.BoidRadiusOfInteraction, Vector3.up, 0.00001f, BoidManager.Instance.ObstacleLayers);
+        return Physics.OverlapSphere(transform.position, BoidManager.Instance.BoidRadiusOfInteraction, BoidManager.Instance.ObstacleLayers);
+        //  return Physics.SphereCastAll(transform.position, BoidManager.Instance.BoidRadiusOfInteraction, Vector3.up, 0.01f, BoidManager.Instance.ObstacleLayers);
     }
 
     bool ValidateBoidForInteraction(Boid boid)
@@ -197,6 +215,6 @@ public class Boid : MonoBehaviour
     bool IsInVisionCone(Boid boid, Vector3 normalisedDirectionToBoid)
     {
         float dotProduct = Vector3.Dot(this.transform.forward, normalisedDirectionToBoid);
-        return dotProduct > BoidManager.Instance.LineOfSightDotProduct;
+        return dotProduct > BoidManager.Instance.ConeOfVisionDotProduct;
     }
 }
