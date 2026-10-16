@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-public class QuadTreeManger : MonoBehaviour
+public class QuadTreeManager : MonoBehaviour
 {
     [field: SerializeField, Min(1)]
     public float RootLength
@@ -29,7 +29,17 @@ public class QuadTreeManger : MonoBehaviour
 
     private void Awake()
     {
-        BoidManager = FindAnyObjectByType<BoidManager>();
+        if (BoidManager == null)
+        {
+            if (TryGetComponent<BoidManager>(out BoidManager boidManager))
+            {
+                BoidManager = boidManager;  
+            }
+            else
+            {
+                Debug.LogError("No Boid Manager has been assigned");
+            }
+        }
 
         RootQuad = new Quad(transform.position, RootLength, MinObjectsForDivision);
     }
@@ -89,7 +99,7 @@ public class Quad
     /// </summary>
     /// <param name="boidWithinBranchAbove"></param>
     /// <param name="manager"></param>
-    public void FindObjectsWithin(List<Boid> boidWithinBranchAbove, QuadTreeManger manager)
+    public void FindObjectsWithin(List<Boid> boidWithinBranchAbove, QuadTreeManager manager)
     {
         Refresh();
 
@@ -127,7 +137,7 @@ public class Quad
     /// Set as a leaf node - no internal sub quads and a list of the boids found within.
     /// </summary>
     /// <param name="objectsWithin"></param>
-    void SetAsLeafNode(QuadTreeManger manager)
+    void SetAsLeafNode(QuadTreeManager manager)
     {
         IsLeafNode = true;
         manager.LeafNodes.Add(this);

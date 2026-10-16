@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 518985208799244637}
   - component: {fileID: 5556794418543534403}
+  - component: {fileID: 709583381451760201}
   m_Layer: 0
   m_Name: BoidManager
   m_TagString: Untagged
@@ -59,3 +60,17 @@ MonoBehaviour:
   <ObstacleLayers>k__BackingField:
     serializedVersion: 2
     m_Bits: 512
+--- !u!114 &709583381451760201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095053949445782792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f32ded3baa25344da551ebae4ed0228, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuadTreeManager
+  <RootLength>k__BackingField: 100
+  <MinObjectsForDivision>k__BackingField: 4
