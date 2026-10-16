@@ -5531,6 +5531,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1691356660}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1692482416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095053950013086172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc6b07217c048cc4e928a6c657224225, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuadtreeManger
+  <RootLength>k__BackingField: 100
 --- !u!1001 &1698888243
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6827,7 +6840,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -100}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1007114061}
@@ -6922,6 +6935,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+--- !u!4 &518985209383261577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095053950013086172}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1956335803061966500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6979,6 +7007,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
+--- !u!1 &6095053950013086172
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 518985209383261577}
+  - component: {fileID: 1692482416}
+  m_Layer: 0
+  m_Name: QuadTreeManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!1001 &6345310600952466467
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7101,7 +7146,6 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1744615535}
-  - {fileID: 2112465772}
   - {fileID: 7137732534618950274}
   - {fileID: 410476134}
   - {fileID: 46382991}
@@ -7109,7 +7153,9 @@ SceneRoots:
   - {fileID: 54844525}
   - {fileID: 16545114}
   - {fileID: 2110020319}
+  - {fileID: 518985209383261577}
   - {fileID: 6345310600952466467}
+  - {fileID: 2112465772}
   - {fileID: 1956335803061966500}
   - {fileID: 1735011811}
   - {fileID: 245096074}

@@ -2,7 +2,6 @@
 
 using System;
 using UnityEngine;
-using UnityEngine.Internal;
 
 public class BoidManager : MonoBehaviour
 {
