@@ -21,8 +21,11 @@ public class QuadTreeManger : MonoBehaviour
     public Quad RootQuad
     { get; private set; }
 
-    public List<Quad> QuadsToDraw
+    public List<Quad> AllQuads
     { get; private set; } = new List<Quad>();
+
+    public List<Quad> LeafNodes
+    {  get; private set; } = new List<Quad>();
 
     private void Awake()
     {
@@ -34,7 +37,8 @@ public class QuadTreeManger : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        QuadsToDraw.Clear();
+        AllQuads.Clear();
+        LeafNodes.Clear();
         RootQuad.FindObjectsWithin(BoidManager.AllBoids, this);
     }
 
@@ -43,9 +47,9 @@ public class QuadTreeManger : MonoBehaviour
         if (EditorApplication.isPlaying)
         {
             Debug.ClearDeveloperConsole();
-            Debug.Log($"Number of Leaf Nodes: {QuadsToDraw.Where(element => element.IsLeafNode == true).ToArray().Length}");
+            Debug.Log($"Number of Leaf Nodes: {LeafNodes.Count}");
 
-            foreach (Quad quad in QuadsToDraw)
+            foreach (Quad quad in AllQuads)
             {
                 quad.DrawQuad();
             }
@@ -121,21 +125,22 @@ public class Quad
         // When the limit is not exceeded, allow node to become leaf node and add the found boids to its internal list.
         if (isWithinObjectLimit)
         {
-            SetAsLeafNode(objectWithin);
+            SetAsLeafNode(objectWithin, manager);
         }
 
-        manager.QuadsToDraw.Add(this);
+        manager.AllQuads.Add(this);
     }
 
     /// <summary>
     /// Set as a leaf node - no internal sub quads and a list of the boids found within.
     /// </summary>
     /// <param name="objectsWithin"></param>
-    void SetAsLeafNode(List<Boid> objectsWithin)
+    void SetAsLeafNode(List<Boid> objectsWithin, QuadTreeManger manager)
     {
         IsLeafNode = true;
         ObjectsWithin = objectsWithin;
         SubQuads = null;
+        manager.LeafNodes.Add(this);
     }
 
     /// <summary>
