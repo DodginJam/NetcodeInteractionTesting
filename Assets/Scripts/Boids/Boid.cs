@@ -1,16 +1,19 @@
 // Ignore Spelling: Boid Boids Colour
 
-using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class Boid : MonoBehaviour
 {
-    public Color BoidColour
-    {  get; private set; }
-
     public CharacterController CharacterController
-    {  get; private set; }
+    { get; private set; }
+
+    private QuadTreeManager QuadTree
+    { get; set; }
+
+    private Color BoidColour
+    { get; set; }
 
     private void Awake()
     {
@@ -53,7 +56,7 @@ public class Boid : MonoBehaviour
     Vector3 GetSteeringDirection()
     {
         // All boids found within the boids interaction radius and within its cone o vision.
-        Boid[] adjacentBoids = GetAdjacentBoids();
+        List<Boid> adjacentBoids = GetAdjacentBoids();
         Collider[] adjacentObstaclesHits = GetNearbyObstaclesHits();
         Vector3[] forwardObstaclesHits = GetForwardObstaclesHits();
 
@@ -83,10 +86,10 @@ public class Boid : MonoBehaviour
             averageAdjacentBoidsPosition += boidPosition;
         }
 
-        if (adjacentBoids.Length > 0)
+        if (adjacentBoids.Count > 0)
         {
             // Get the average position of the adjacent boids.
-            averageAdjacentBoidsPosition /= adjacentBoids.Length;
+            averageAdjacentBoidsPosition /= adjacentBoids.Count;
             // Add the direction to the average position of adjacent boids to the cohesion direction.
             overallCohesionDirection += averageAdjacentBoidsPosition - transform.position;
         }
@@ -196,9 +199,9 @@ public class Boid : MonoBehaviour
         }
     }
 
-    Boid[] GetAdjacentBoids()
+    List<Boid> GetAdjacentBoids()
     {
-        return Array.FindAll(BoidManager.Instance.AllBoids, ValidateBoidForInteraction);
+        return BoidManager.Instance.AllBoids.FindAll(ValidateBoidForInteraction);
     }
 
     Collider[] GetNearbyObstaclesHits()
@@ -254,5 +257,10 @@ public class Boid : MonoBehaviour
     {
         float dotProduct = Vector3.Dot(this.transform.forward, normalisedDirectionToBoid);
         return dotProduct > BoidManager.Instance.ConeOfVisionDotProduct;
+    }
+
+    public void AssignQuadTree(QuadTreeManager quadTreeManager)
+    {
+        QuadTree = quadTreeManager;
     }
 }

@@ -1,6 +1,8 @@
 // Ignore Spelling: Boid Boids
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BoidManager : MonoBehaviour
@@ -8,8 +10,8 @@ public class BoidManager : MonoBehaviour
     public static BoidManager Instance
     { get; private set; }
 
-    public Boid[] AllBoids
-    { get; set; }
+    public List<Boid> AllBoids
+    { get; private set; }
 
     [field: SerializeField, Range(0, 20), Header("Sensors")]
     public float BoidRadiusOfInteraction
@@ -29,7 +31,7 @@ public class BoidManager : MonoBehaviour
 
     [field: SerializeField, Range(0, 20), Header("Separation")]
     public float SeparationRadius
-    {  get; private set; } = 5;
+    { get; private set; } = 5;
 
     [field: SerializeField, Range(0, 1)]
     public float SeparationSteerStrength
@@ -61,7 +63,10 @@ public class BoidManager : MonoBehaviour
 
     [field: SerializeField]
     public LayerMask ObstacleLayers
-    {  get; private set; }
+    { get; private set; }
+
+    private QuadTreeManager QuadTreeManager
+    { get; set; }
 
     private void Awake()
     {
@@ -72,6 +77,22 @@ public class BoidManager : MonoBehaviour
 
         Instance = this;
 
-        AllBoids = FindObjectsByType<Boid>();
+
+        AllBoids = FindObjectsByType<Boid>().ToList<Boid>();
+
+        if (TryGetComponent<QuadTreeManager>(out QuadTreeManager quadTreeManager))
+        {
+            QuadTreeManager = quadTreeManager;
+
+            foreach (Boid boid in AllBoids)
+            {
+                boid.AssignQuadTree(quadTreeManager);
+            }
+        }
+        else
+        {
+            Debug.LogError("Quad Tree Manager not found on object.");
+        }
+
     }
 }

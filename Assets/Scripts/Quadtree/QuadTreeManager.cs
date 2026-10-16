@@ -18,14 +18,14 @@ public class QuadTreeManager : MonoBehaviour
     public int MinObjectsForDivision
     { get; private set; } = 4;
 
-    public Quad RootQuad
-    { get; private set; }
+    private Quad RootQuad
+    { get; set; }
 
     public List<Quad> AllQuads
     { get; private set; } = new List<Quad>();
 
     public List<Quad> LeafNodes
-    {  get; private set; } = new List<Quad>();
+    { get; private set; } = new List<Quad>();
 
     private void Awake()
     {
@@ -49,7 +49,7 @@ public class QuadTreeManager : MonoBehaviour
     {
         AllQuads.Clear();
         LeafNodes.Clear();
-        RootQuad.FindObjectsWithin(BoidManager.AllBoids.ToList(), this);
+        RootQuad.FindObjectsWithin(BoidManager.AllBoids, this, null);
     }
 
     private void OnDrawGizmos()
@@ -93,13 +93,16 @@ public class Quad
     public bool IsLeafNode
     { get; private set; }
 
+    public Quad Parent
+    { get; private set; }
+
 
     /// <summary>
     /// Checks the position of the boids and number of boids lying with the bounds of the quad - depending on quantity found, becomes a leaf node or becomes a parent and uses recursion to check within it's own sub-divisions.
     /// </summary>
     /// <param name="boidWithinBranchAbove"></param>
     /// <param name="manager"></param>
-    public void FindObjectsWithin(List<Boid> boidWithinBranchAbove, QuadTreeManager manager)
+    public void FindObjectsWithin(List<Boid> boidWithinBranchAbove, QuadTreeManager manager, Quad parent)
     {
         Refresh();
 
@@ -121,13 +124,17 @@ public class Quad
             // Each sub-division then engages in its own check against boids found within.
             foreach (Quad quad in SubQuads)
             {
-                quad.FindObjectsWithin(ObjectsWithin, manager);
+                quad.FindObjectsWithin(ObjectsWithin, manager, this);
             }
         }
         else // When the limit is not exceeded, allow node to become leaf node and add the found boids to its internal list.
-
         {
             SetAsLeafNode(manager);
+        }
+
+        if (parent != null && Parent == null)
+        {
+            Parent = parent;
         }
 
         manager.AllQuads.Add(this);
