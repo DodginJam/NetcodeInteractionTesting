@@ -1,8 +1,8 @@
 // Ignore Spelling: Boid Boids Colour
 
 using System;
+using System.Linq;
 using UnityEngine;
-using static UnityEngine.InputSystem.OnScreen.OnScreenStick;
 
 public class Boid : MonoBehaviour
 {
@@ -30,6 +30,12 @@ public class Boid : MonoBehaviour
         // Get the direction for the boid to turn towards.
         Vector3 newSteeringDirection = GetSteeringDirection();
 
+        // Handle zero steering influence by setting direction to turn be the existing direction.
+        if (newSteeringDirection == Vector3.zero)
+        {
+            newSteeringDirection = transform.forward;
+        }
+
         // Get the new rotation based on the direction to look towards.
         Quaternion newRotation = Quaternion.LookRotation(newSteeringDirection);
 
@@ -49,12 +55,14 @@ public class Boid : MonoBehaviour
         // All boids found within the boids interaction radius and within its cone o vision.
         Boid[] adjacentBoids = GetAdjacentBoids();
         Collider[] adjacentObstaclesHits = GetNearbyObstaclesHits();
+        Vector3[] forwardObstaclesHits = GetForwardObstaclesHits();
 
         Vector3 overallSeperationDirection = Vector3.zero;
         Vector3 overallAlignmentDirection = Vector3.zero;
         Vector3 overallCohesionDirection = Vector3.zero;
         Vector3 averageAdjacentBoidsPosition = Vector3.zero;
-        Vector3 overallColliderAvoidenceDirection = Vector3.zero;
+        Vector3 surrondingColliderAvoidenceDirection = Vector3.zero;
+        Vector3 forwardColliderAvoidenceDirection = Vector3.zero;
 
         foreach (Boid adjacentBoid in adjacentBoids)
         {
@@ -83,25 +91,32 @@ public class Boid : MonoBehaviour
             overallCohesionDirection += averageAdjacentBoidsPosition - transform.position;
         }
 
+        // Nearby colliders detected via the Overlap Sphere get their directions from the boid calculated towards the steering influence.
         foreach (Collider collider in adjacentObstaclesHits)
         {
             Vector3 pointToAvoid = collider.ClosestPoint(transform.position);
             Vector3 directionToHit = pointToAvoid - transform.position;
             float distanceToHit = directionToHit.magnitude;
 
-            if (BoidManager.Instance.AllBoids[0] == this)
-            {
-                Debug.DrawLine(pointToAvoid, transform.position);
-            }
+            float avoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SurroundingColliderDetectionRadius);
+            surrondingColliderAvoidenceDirection -= avoidenceInfluence * directionToHit;
+        }
 
-            float avoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SeparationRadius);
-            overallColliderAvoidenceDirection -= avoidenceInfluence * directionToHit;
+        // Nearby colliders detected via the forward cast SphereCast get their directions from the boid calculated towards the steering influence.
+        foreach (Vector3 pointToAvoid in forwardObstaclesHits)
+        {
+            Vector3 directionToHit = pointToAvoid - transform.position;
+            float distanceToHit = directionToHit.magnitude;
+
+            float avoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.ForwardColliderDetectionDistance);
+            forwardColliderAvoidenceDirection -= avoidenceInfluence * directionToHit;
         }
 
         overallSeperationDirection = NormaliseSteering(overallSeperationDirection);
         overallAlignmentDirection = NormaliseSteering(overallAlignmentDirection);
         overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
-        overallColliderAvoidenceDirection = NormaliseSteering(overallColliderAvoidenceDirection);
+        surrondingColliderAvoidenceDirection = NormaliseSteering(surrondingColliderAvoidenceDirection);
+        forwardColliderAvoidenceDirection = NormaliseSteering(forwardColliderAvoidenceDirection);
 
         // The final value of steering to be returned.
         Vector3 overallSteeringDirection = (
@@ -109,7 +124,8 @@ public class Boid : MonoBehaviour
             (overallSeperationDirection * BoidManager.Instance.SeparationSteerStrength) +
             (overallAlignmentDirection * BoidManager.Instance.AlignmentSteerStrength) +
             (overallCohesionDirection * BoidManager.Instance.CohesionSteerStrength) +
-            (overallColliderAvoidenceDirection * BoidManager.Instance.ColliderAvoidanceSteerStrength)
+            (surrondingColliderAvoidenceDirection * BoidManager.Instance.SurroundingColliderAvoidanceSteerStrength) + 
+            (forwardColliderAvoidenceDirection * BoidManager.Instance.ForwardColliderAvoidanceSteerStrength)
             ).normalized;
 
         return overallSteeringDirection;
@@ -129,8 +145,6 @@ public class Boid : MonoBehaviour
     {
         // Prevent upwards / downwards turning.
         direction.y = 0;
-        // Further more, forward direction is added to ensure forward steering.
-        direction += Vector3.ProjectOnPlane(transform.forward, Vector3.up);
         // Steering normalised to flatten the additive steering values from all nearby boids. 
         direction.Normalize();
 
@@ -156,23 +170,28 @@ public class Boid : MonoBehaviour
     {
         if (BoidManager.Instance != null && BoidManager.Instance.AllBoids[0] == this)
         {
-
+            // Drawing the cone of vision on the Y Axis.
             float angleFromCentre = Mathf.Acos(BoidManager.Instance.ConeOfVisionDotProduct) * Mathf.Rad2Deg;
-
             Vector3 direction = Quaternion.Euler(0, angleFromCentre, 0) * transform.forward;
-
             Gizmos.DrawRay(transform.position, direction * BoidManager.Instance.BoidRadiusOfInteraction);
-
             Vector3 direction2 = Quaternion.Euler(0, -angleFromCentre, 0) * transform.forward;
-
             Gizmos.DrawRay(transform.position, direction2 * BoidManager.Instance.BoidRadiusOfInteraction);
 
             // Draw Radius of Boid Sight
+            Gizmos.color = Color.gold;
             Gizmos.DrawWireSphere(transform.position, BoidManager.Instance.BoidRadiusOfInteraction);
 
             // Draw Radius of Boid Separation
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, BoidManager.Instance.SeparationRadius);
+
+            // Draw Radius of Obstacle Finding Surroundings
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(transform.position, BoidManager.Instance.SurroundingColliderDetectionRadius);
+
+            // Draw ray of Obstacle Finding Forward
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawRay(transform.position, transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance);
 
         }
     }
@@ -184,9 +203,28 @@ public class Boid : MonoBehaviour
 
     Collider[] GetNearbyObstaclesHits()
     {
-        return Physics.OverlapSphere(transform.position, BoidManager.Instance.BoidRadiusOfInteraction, BoidManager.Instance.ObstacleLayers);
-        //  return Physics.SphereCastAll(transform.position, BoidManager.Instance.BoidRadiusOfInteraction, Vector3.up, 0.01f, BoidManager.Instance.ObstacleLayers);
+        Collider[] surrondingObstacles = Physics.OverlapSphere(
+            transform.position, 
+            BoidManager.Instance.SurroundingColliderDetectionRadius, 
+            BoidManager.Instance.ObstacleLayers
+            );
+
+        return surrondingObstacles;
     }
+
+    Vector3[] GetForwardObstaclesHits()
+    {
+        Vector3[] forwardObstacles = Physics.SphereCastAll(
+            transform.position,
+            0.1f,
+            transform.forward,
+            BoidManager.Instance.ForwardColliderDetectionDistance,
+            BoidManager.Instance.ObstacleLayers
+            ).Select(element => element.point).ToArray();
+
+        return forwardObstacles;
+    }
+
 
     bool ValidateBoidForInteraction(Boid boid)
     {

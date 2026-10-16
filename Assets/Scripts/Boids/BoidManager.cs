@@ -45,8 +45,20 @@ public class BoidManager : MonoBehaviour
     { get; private set; } = 1.0f;
 
     [field: SerializeField, Range(0, 1), Header("Collision Avoidance")]
-    public float ColliderAvoidanceSteerStrength
+    public float SurroundingColliderAvoidanceSteerStrength
     { get; private set; } = 1.0f;
+
+    [field: SerializeField, Range(0.01f, 10f)]
+    public float SurroundingColliderDetectionRadius
+    { get; private set; } = 5.0f;
+
+    [field: SerializeField, Range(0, 1)]
+    public float ForwardColliderAvoidanceSteerStrength
+    { get; private set; } = 1.0f;
+
+    [field: SerializeField, Range(0.01f, 20f)]
+    public float ForwardColliderDetectionDistance
+    { get; private set; } = 5.0f;
 
     [field: SerializeField]
     public LayerMask ObstacleLayers
