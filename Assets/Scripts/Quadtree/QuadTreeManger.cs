@@ -137,7 +137,6 @@ public class Quad
     void SetAsLeafNode(QuadTreeManger manager)
     {
         IsLeafNode = true;
-        SubQuads = null;
         manager.LeafNodes.Add(this);
     }
 
@@ -147,7 +146,12 @@ public class Quad
     void SetAsBranchNode()
     {
         ObjectsWithin.Clear();
-        SubQuads = CreateSubQuads();
+
+        // If no sub-divisions exits already, create them.
+        if (SubQuads == null)
+        {
+            SubQuads = CreateSubQuads();
+        }
     }
 
     /// <summary>
@@ -226,5 +230,6 @@ public class Quad
     public void Refresh()
     {
         IsLeafNode = false;
+        ObjectsWithin?.Clear();
     }
 }
