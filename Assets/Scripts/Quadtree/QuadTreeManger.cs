@@ -92,7 +92,6 @@ public class Quad
     {
         Refresh();
 
-        List<Boid> objectWithin = new List<Boid>();
         bool isWithinObjectLimit = true;
 
         // Loop over the boids.
@@ -101,11 +100,11 @@ public class Quad
             // Add to list of current boids found within.
             if (IsPositionInConfines(allBoids[i].transform.position))
             {
-                objectWithin.Add(allBoids[i]);
+                ObjectsWithin.Add(allBoids[i]);
             }
 
             // If the boids exceeds the limit for a leaf node, then set status as a branch and sub-divide into further quads.
-            if (objectWithin.Count >= MinObjectsForDivision)
+            if (ObjectsWithin.Count >= MinObjectsForDivision)
             {
                 isWithinObjectLimit = false;
 
@@ -125,7 +124,7 @@ public class Quad
         // When the limit is not exceeded, allow node to become leaf node and add the found boids to its internal list.
         if (isWithinObjectLimit)
         {
-            SetAsLeafNode(objectWithin, manager);
+            SetAsLeafNode(manager);
         }
 
         manager.AllQuads.Add(this);
@@ -135,10 +134,9 @@ public class Quad
     /// Set as a leaf node - no internal sub quads and a list of the boids found within.
     /// </summary>
     /// <param name="objectsWithin"></param>
-    void SetAsLeafNode(List<Boid> objectsWithin, QuadTreeManger manager)
+    void SetAsLeafNode(QuadTreeManger manager)
     {
         IsLeafNode = true;
-        ObjectsWithin = objectsWithin;
         SubQuads = null;
         manager.LeafNodes.Add(this);
     }
@@ -148,7 +146,7 @@ public class Quad
     /// </summary>
     void SetAsBranchNode()
     {
-        ObjectsWithin = null;
+        ObjectsWithin.Clear();
         SubQuads = CreateSubQuads();
     }
 
