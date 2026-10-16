@@ -1,7 +1,9 @@
 // Ignore Spelling: Boid Boids
 
-using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 public class QuadTreeManger : MonoBehaviour
 {
@@ -19,27 +21,42 @@ public class QuadTreeManger : MonoBehaviour
     public Quad RootQuad
     { get; private set; }
 
+    public List<Quad> QuadsToDraw
+    { get; private set; } = new List<Quad>();
+
     private void Awake()
     {
         BoidManager = FindAnyObjectByType<BoidManager>();
 
-        RootQuad = new Quad(transform.position, RootLength);
+        RootQuad = new Quad(transform.position, RootLength, MinObjectsForDivision);
     }
 
     // Update is called once per frame
     void Update()
     {
-        bool answer = RootQuad.IsPositionInConfines(BoidManager.AllBoids[0].transform.position);
-        Debug.Log($"The boid is in bounds: {answer}");
+        QuadsToDraw.Clear();
+        RootQuad.FindObjectsWithin(BoidManager.AllBoids, this);
     }
 
     private void OnDrawGizmos()
     {
-        RootQuad.DrawQuad();
+        if (EditorApplication.isPlaying)
+        {
+            Debug.ClearDeveloperConsole();
+            Debug.Log($"Number of Leaf Nodes: {QuadsToDraw.Where(element => element.IsLeafNode == true).ToArray().Length}");
+
+            foreach (Quad quad in QuadsToDraw)
+            {
+                quad.DrawQuad();
+            }
+        }
     }
 }
 
-public struct Quad
+/// <summary>
+/// Representation of a space partition - tracks the objects found within as a leaf, or contains sub-divisions of further quads upon a threshold of objects contained exceeded.
+/// </summary>
+public class Quad
 {
     public Vector3 WorldCenterPosition
     { get; private set; }
@@ -53,13 +70,105 @@ public struct Quad
     public Quad[] SubQuads
     { get; private set; }
 
-    public int NumberOfEntitiesWithin
+    public int MinObjectsForDivision
     { get; private set; }
 
     public List<Boid> ObjectsWithin
     { get; private set; }
 
-    public bool IsPositionInConfines(Vector3 positionToCheck)
+    public bool IsLeafNode
+    { get; private set; }
+
+    /// <summary>
+    /// Checks the position of the boids and number of boids lying with the bounds of the quad - depending on quantity found, becomes a leaf node or becomes a parent and uses recursion to check within it's own sub-divisions.
+    /// </summary>
+    /// <param name="allBoids"></param>
+    /// <param name="manager"></param>
+    public void FindObjectsWithin(Boid[] allBoids, QuadTreeManger manager)
+    {
+        Refresh();
+
+        List<Boid> objectWithin = new List<Boid>();
+        bool isWithinObjectLimit = true;
+
+        // Loop over the boids.
+        for (int i = 0; i < allBoids.Length; i++)
+        {
+            // Add to list of current boids found within.
+            if (IsPositionInConfines(allBoids[i].transform.position))
+            {
+                objectWithin.Add(allBoids[i]);
+            }
+
+            // If the boids exceeds the limit for a leaf node, then set status as a branch and sub-divide into further quads.
+            if (objectWithin.Count >= MinObjectsForDivision)
+            {
+                isWithinObjectLimit = false;
+
+                SetAsBranchNode();
+
+                // Each sub-division then engages in its own check against boids found within.
+                foreach (Quad quad in SubQuads)
+                {
+                    quad.FindObjectsWithin(allBoids, manager);
+                }
+
+                // Prevent further looping over boids upon leaving the recursion of the children quads.
+                break;
+            }
+        }
+
+        // When the limit is not exceeded, allow node to become leaf node and add the found boids to its internal list.
+        if (isWithinObjectLimit)
+        {
+            SetAsLeafNode(objectWithin);
+        }
+
+        manager.QuadsToDraw.Add(this);
+    }
+
+    /// <summary>
+    /// Set as a leaf node - no internal sub quads and a list of the boids found within.
+    /// </summary>
+    /// <param name="objectsWithin"></param>
+    void SetAsLeafNode(List<Boid> objectsWithin)
+    {
+        IsLeafNode = true;
+        ObjectsWithin = objectsWithin;
+        SubQuads = null;
+    }
+
+    /// <summary>
+    /// Set as a branch node, no objects contains within the internal list, instead the sub quads are created for their own checking of boids within.
+    /// </summary>
+    void SetAsBranchNode()
+    {
+        ObjectsWithin = null;
+        SubQuads = CreateSubQuads();
+    }
+
+    /// <summary>
+    /// Creates sub-quads even spaced and divided within the parent (this) quad.
+    /// </summary>
+    /// <returns></returns>
+    Quad[] CreateSubQuads()
+    {
+        Quad[] subQuads = new Quad[4];
+
+        subQuads[0] = new Quad(WorldCenterPosition + new Vector3(Extents / 2, 0, Extents / 2), Extents, MinObjectsForDivision);
+        subQuads[1] = new Quad(WorldCenterPosition + new Vector3(Extents / 2, 0, -Extents / 2), Extents, MinObjectsForDivision);
+        subQuads[2] = new Quad(WorldCenterPosition + new Vector3(-Extents / 2, 0, -Extents / 2), Extents, MinObjectsForDivision);
+        subQuads[3] = new Quad(WorldCenterPosition + new Vector3(-Extents / 2, 0, Extents / 2), Extents, MinObjectsForDivision);
+
+        return subQuads;
+    }
+
+    /// <summary>
+    /// Check the passed world space vector as whether it is contained within the world space of the quad.
+    /// </summary>
+    /// <param name="positionToCheck"></param>
+    /// <returns></returns>
+    bool IsPositionInConfines(Vector3 positionToCheck)
     {
         float xSmall = WorldCenterPosition.x - Extents;
         float xBig = WorldCenterPosition.x + Extents;
@@ -84,19 +193,35 @@ public struct Quad
         return true;
     }
 
-    public Quad(Vector3 worldPosition, float length)
+    public Quad(Vector3 worldPosition, float length, int minObjectsForDivision)
     {
         WorldCenterPosition = new Vector3(worldPosition.x, 0, worldPosition.z);
         Length = length;
+        MinObjectsForDivision = minObjectsForDivision;
         Extents = Length / 2f;
         SubQuads = null;
-        NumberOfEntitiesWithin = 0;
         ObjectsWithin = new List<Boid>();
+        IsLeafNode = false;
     }
 
+    /// <summary>
+    /// Called in OnGizmos, draws the quads in the editor.
+    /// </summary>
     public void DrawQuad()
     {
+        Gizmos.color = Color.white;
         Gizmos.DrawWireCube(WorldCenterPosition, new Vector3(Length, 0, Length));
-        Gizmos.DrawLine(WorldCenterPosition, WorldCenterPosition + new Vector3(Extents, 0, Extents));
+
+        if (IsLeafNode)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawLine(WorldCenterPosition + new Vector3(-Extents, 0, -Extents), WorldCenterPosition + new Vector3(Extents, 0, Extents));
+            Gizmos.DrawLine(WorldCenterPosition + new Vector3(Extents, 0, -Extents), WorldCenterPosition + new Vector3(-Extents, 0, Extents));
+        }
+    }
+
+    public void Refresh()
+    {
+        IsLeafNode = false;
     }
 }
