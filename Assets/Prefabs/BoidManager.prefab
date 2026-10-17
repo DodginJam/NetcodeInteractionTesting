@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoidManager
   <BoidRadiusOfInteraction>k__BackingField: 7
   <ConeOfVisionDotProduct>k__BackingField: -0.75
-  <ForwardMovementSpeed>k__BackingField: 5.41
+  <ForwardMovementSpeed>k__BackingField: 20
   <RotationSpeed>k__BackingField: 530
   <SeparationRadius>k__BackingField: 4
   <SeparationSteerStrength>k__BackingField: 1
@@ -72,5 +72,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f32ded3baa25344da551ebae4ed0228, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuadTreeManager
-  <RootLength>k__BackingField: 100
+  <RootLength>k__BackingField: 200
   <MinObjectsForDivision>k__BackingField: 4

@@ -165,7 +165,10 @@ public class Boid : MonoBehaviour
         }
         else if (hit.transform.gameObject.layer == 10)
         {
-            Debug.Log("Boid Collision");
+            Vector3 incomingDirection = hit.moveDirection;
+            Vector3 bounceDirection = Vector3.Reflect(incomingDirection, hit.normal);
+            bounceDirection.y = 0f;
+            transform.rotation = Quaternion.LookRotation(bounceDirection);
         }
     }
 
