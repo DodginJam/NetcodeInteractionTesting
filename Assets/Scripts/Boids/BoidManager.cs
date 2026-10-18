@@ -65,8 +65,8 @@ public class BoidManager : MonoBehaviour
     public LayerMask ObstacleLayers
     { get; private set; }
 
-    private QuadTreeManager QuadTreeManager
-    { get; set; }
+    public QuadTreeManager QuadTreeManager
+    { get; private set; }
 
     private void Awake()
     {
@@ -83,11 +83,6 @@ public class BoidManager : MonoBehaviour
         if (TryGetComponent<QuadTreeManager>(out QuadTreeManager quadTreeManager))
         {
             QuadTreeManager = quadTreeManager;
-
-            foreach (Boid boid in AllBoids)
-            {
-                boid.AssignQuadTree(quadTreeManager);
-            }
         }
         else
         {

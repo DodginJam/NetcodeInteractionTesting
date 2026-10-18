@@ -20,11 +20,11 @@ public class QuadTreeManager : MonoBehaviour
     private Quad RootQuad
     { get; set; }
 
-    public List<Quad> AllQuads
-    { get; private set; } = new List<Quad>();
+    private List<Quad> AllQuads
+    { get; set; } = new List<Quad>();
 
-    public List<Quad> LeafNodes
-    { get; private set; } = new List<Quad>();
+    private List<Quad> LeafNodes
+    { get; set; } = new List<Quad>();
 
     private void Awake()
     {
@@ -48,7 +48,17 @@ public class QuadTreeManager : MonoBehaviour
     {
         AllQuads.Clear();
         LeafNodes.Clear();
-        RootQuad.FindObjectsWithin(BoidManager.AllBoids, this, null);
+        RootQuad.ProcessObjectsWithin(BoidManager.AllBoids, this, null);
+    }
+
+    public void AddToAllQuadsList(Quad quadToAdd)
+    {
+        AllQuads.Add(quadToAdd);
+    }
+
+    public void AddToLeafNodesList(Quad quadToAdd)
+    {
+        LeafNodes.Add(quadToAdd);
     }
 
     private void OnDrawGizmos()

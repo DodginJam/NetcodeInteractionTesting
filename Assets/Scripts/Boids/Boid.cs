@@ -9,9 +9,6 @@ public class Boid : MonoBehaviour
     public CharacterController CharacterController
     { get; private set; }
 
-    private QuadTreeManager QuadTree
-    { get; set; }
-
     private Color BoidColour
     { get; set; }
 
@@ -260,10 +257,5 @@ public class Boid : MonoBehaviour
     {
         float dotProduct = Vector3.Dot(this.transform.forward, normalisedDirectionToBoid);
         return dotProduct > BoidManager.Instance.ConeOfVisionDotProduct;
-    }
-
-    public void AssignQuadTree(QuadTreeManager quadTreeManager)
-    {
-        QuadTree = quadTreeManager;
     }
 }

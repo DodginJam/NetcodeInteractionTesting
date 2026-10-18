@@ -38,7 +38,7 @@ public class Quad
     /// </summary>
     /// <param name="boidWithinBranchAbove"></param>
     /// <param name="manager"></param>
-    public void FindObjectsWithin(List<Boid> boidWithinBranchAbove, QuadTreeManager manager, Quad parent)
+    public void ProcessObjectsWithin(List<Boid> boidWithinBranchAbove, QuadTreeManager manager, Quad parent)
     {
         Refresh();
 
@@ -60,7 +60,7 @@ public class Quad
             // Each sub-division then engages in its own check against boids found within.
             foreach (Quad quad in SubQuads)
             {
-                quad.FindObjectsWithin(ObjectsWithin, manager, this);
+                quad.ProcessObjectsWithin(ObjectsWithin, manager, this);
             }
         }
         else // When the limit is not exceeded, allow node to become leaf node and add the found boids to its internal list.
@@ -73,7 +73,7 @@ public class Quad
             Parent = parent;
         }
 
-        manager.AllQuads.Add(this);
+        manager.AddToAllQuadsList(this);
     }
 
     /// <summary>
@@ -83,7 +83,7 @@ public class Quad
     void SetAsLeafNode(QuadTreeManager manager)
     {
         IsLeafNode = true;
-        manager.LeafNodes.Add(this);
+        manager.AddToLeafNodesList(this);
     }
 
     /// <summary>
