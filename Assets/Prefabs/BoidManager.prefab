@@ -47,8 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoidManager
   <BoidRadiusOfInteraction>k__BackingField: 7
   <ConeOfVisionDotProduct>k__BackingField: -0.75
-  <ForwardMovementSpeed>k__BackingField: 20
-  <RotationSpeed>k__BackingField: 530
+  <ForwardMovementSpeed>k__BackingField: 15
+  <RotationSpeed>k__BackingField: 300
   <SeparationRadius>k__BackingField: 4
   <SeparationSteerStrength>k__BackingField: 1
   <AlignmentSteerStrength>k__BackingField: 1
@@ -56,7 +56,8 @@ MonoBehaviour:
   <SurroundingColliderAvoidanceSteerStrength>k__BackingField: 1
   <SurroundingColliderDetectionRadius>k__BackingField: 2
   <ForwardColliderAvoidanceSteerStrength>k__BackingField: 1
-  <ForwardColliderDetectionDistance>k__BackingField: 5
+  <ForwardColliderDetectionDistance>k__BackingField: 10
+  <ForwardCastRadius>k__BackingField: 0.5
   <ObstacleLayers>k__BackingField:
     serializedVersion: 2
     m_Bits: 640

@@ -15,11 +15,17 @@ public class Boid : MonoBehaviour
     private List<Boid> AdjacentBoids
     { get; set; }
 
+    private Collider[] AdjacentObstacles
+    {  get; set; }
+
+    private const int maxColliders = 20;
+
+
     private void Awake()
     {
         BoidColour = new Color(UnityEngine.Random.Range(0.0f, 1.0f), UnityEngine.Random.Range(0.0f, 1.0f), UnityEngine.Random.Range(0.0f, 1.0f));
         CharacterController = GetComponent<CharacterController>();
-
+        AdjacentObstacles = new Collider[maxColliders];
         // transform.rotation = Quaternion.Euler(0,UnityEngine.Random.Range(0.0f, 360.0f),0);
     }
 
@@ -55,11 +61,6 @@ public class Boid : MonoBehaviour
     /// <returns></returns>
     Vector3 GetSteeringDirection()
     {
-        // All boids found within the boids interaction radius and within its cone o vision.
-        FindAdjacentBoids(BoidManager.Instance.QuadTreeManager);
-        Collider[] adjacentObstaclesHits = GetNearbyObstaclesHits();
-        Vector3[] forwardObstaclesHits = GetForwardObstaclesHits();
-
         Vector3 overallSeperationDirection = Vector3.zero;
         Vector3 overallAlignmentDirection = Vector3.zero;
         Vector3 overallCohesionDirection = Vector3.zero;
@@ -67,6 +68,8 @@ public class Boid : MonoBehaviour
         Vector3 surrondingColliderAvoidenceDirection = Vector3.zero;
         Vector3 forwardColliderAvoidenceDirection = Vector3.zero;
 
+        // All boids found within the boids interaction radius and within its cone o vision.
+        FindAdjacentBoids(BoidManager.Instance.QuadTreeManager);
         foreach (Boid adjacentBoid in AdjacentBoids)
         {
             Vector3 directionToBoid = adjacentBoid.transform.position - transform.position;
@@ -95,8 +98,13 @@ public class Boid : MonoBehaviour
         }
 
         // Nearby colliders detected via the Overlap Sphere get their directions from the boid calculated towards the steering influence.
-        foreach (Collider collider in adjacentObstaclesHits)
+        GetNearbyObstaclesHits();
+        foreach (Collider collider in AdjacentObstacles)
         {
+            if (collider == null)
+            {
+                break;
+            }
             Vector3 pointToAvoid = collider.ClosestPoint(transform.position);
             Vector3 directionToHit = pointToAvoid - transform.position;
             float distanceToHit = directionToHit.magnitude;
@@ -105,10 +113,11 @@ public class Boid : MonoBehaviour
             surrondingColliderAvoidenceDirection -= avoidenceInfluence * directionToHit;
         }
 
-        // Nearby colliders detected via the forward cast SphereCast get their directions from the boid calculated towards the steering influence.
-        foreach (Vector3 pointToAvoid in forwardObstaclesHits)
+        // Nearby collider detected via the forward cast SphereCast get directions from the boid calculated towards the steering influence.
+        bool forwardHitFound = GetForwardObstaclesHit(out RaycastHit hit);
+        if (forwardHitFound)
         {
-            Vector3 directionToHit = pointToAvoid - transform.position;
+            Vector3 directionToHit = hit.point - transform.position;
             float distanceToHit = directionToHit.magnitude;
 
             float avoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.ForwardColliderDetectionDistance);
@@ -195,11 +204,22 @@ public class Boid : MonoBehaviour
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(transform.position, BoidManager.Instance.SurroundingColliderDetectionRadius);
 
-            // Draw ray of Obstacle Finding Forward
+            // Draw Sphere Cast for forward obstacle detection.
             Gizmos.color = Color.cyan;
-            Gizmos.DrawRay(transform.position, transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance);
+            Gizmos.DrawSphere(transform.position, BoidManager.Instance.ForwardCastRadius);
 
+            Gizmos.DrawLine(transform.position, transform.position + (transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance));
+
+            Gizmos.DrawLine(transform.position + (transform.up * BoidManager.Instance.ForwardCastRadius), transform.position + (transform.up * BoidManager.Instance.ForwardCastRadius) + (transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance));
+            Gizmos.DrawLine(transform.position - (transform.up * BoidManager.Instance.ForwardCastRadius), transform.position - (transform.up * BoidManager.Instance.ForwardCastRadius) + (transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance));
+
+            Gizmos.DrawLine(transform.position + (transform.right * BoidManager.Instance.ForwardCastRadius), transform.position + (transform.right * BoidManager.Instance.ForwardCastRadius) + (transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance));
+            Gizmos.DrawLine(transform.position - (transform.right * BoidManager.Instance.ForwardCastRadius), transform.position - (transform.right * BoidManager.Instance.ForwardCastRadius) + (transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance));
+
+            Gizmos.DrawSphere(transform.position + (transform.forward * BoidManager.Instance.ForwardColliderDetectionDistance), BoidManager.Instance.ForwardCastRadius);
         }
+
+
     }
 
     void FindAdjacentBoids()
@@ -236,28 +256,28 @@ public class Boid : MonoBehaviour
         AdjacentBoids.RemoveAll(boid => !ValidateBoidForInteraction(boid));
     }
 
-    Collider[] GetNearbyObstaclesHits()
+    void GetNearbyObstaclesHits()
     {
-        Collider[] surrondingObstacles = Physics.OverlapSphere(
+        Physics.OverlapSphereNonAlloc(
             transform.position, 
             BoidManager.Instance.SurroundingColliderDetectionRadius, 
+            AdjacentObstacles,
+            BoidManager.Instance.ObstacleLayers
+            );
+    }
+
+    bool GetForwardObstaclesHit(out RaycastHit hit)
+    {
+        bool foundHit = Physics.SphereCast(
+            transform.position,
+            BoidManager.Instance.ForwardCastRadius,
+            transform.forward,
+            out hit,
+            BoidManager.Instance.ForwardColliderDetectionDistance,
             BoidManager.Instance.ObstacleLayers
             );
 
-        return surrondingObstacles;
-    }
-
-    Vector3[] GetForwardObstaclesHits()
-    {
-        Vector3[] forwardObstacles = Physics.SphereCastAll(
-            transform.position,
-            0.1f,
-            transform.forward,
-            BoidManager.Instance.ForwardColliderDetectionDistance,
-            BoidManager.Instance.ObstacleLayers
-            ).Select(element => element.point).ToArray();
-
-        return forwardObstacles;
+        return foundHit;
     }
 
 

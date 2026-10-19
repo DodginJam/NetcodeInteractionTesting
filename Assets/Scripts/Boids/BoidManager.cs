@@ -61,6 +61,10 @@ public class BoidManager : MonoBehaviour
     public float ForwardColliderDetectionDistance
     { get; private set; } = 5.0f;
 
+    [field: SerializeField, Range(0.1f, 2f)]
+    public float ForwardCastRadius
+    { get; private set; } = 1.0f;
+
     [field: SerializeField]
     public LayerMask ObstacleLayers
     { get; private set; }
