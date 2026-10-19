@@ -53,7 +53,7 @@ public class BoidManager : MonoBehaviour
     public float SurroundingColliderDetectionRadius
     { get; private set; } = 5.0f;
 
-    [field: SerializeField, Range(0, 1)]
+    [field: SerializeField, Range(0, 1), Space(10f)]
     public float ForwardColliderAvoidanceSteerStrength
     { get; private set; } = 1.0f;
 
@@ -65,8 +65,12 @@ public class BoidManager : MonoBehaviour
     public float ForwardCastRadius
     { get; private set; } = 1.0f;
 
-    [field: SerializeField]
-    public LayerMask ObstacleLayers
+    [field: SerializeField, Range(0, 5), Space(10f)]
+    public float PlayerAvoidanceSteerStrength
+    { get; private set; } = 2;
+
+    [field: SerializeField, Space(10f)]
+    public LayerMask LayersToAvoid
     { get; private set; }
 
     public QuadTreeManager QuadTreeManager

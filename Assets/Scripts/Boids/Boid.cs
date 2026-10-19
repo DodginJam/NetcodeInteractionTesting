@@ -18,15 +18,17 @@ public class Boid : MonoBehaviour
     private Collider[] AdjacentObstacles
     {  get; set; }
 
-    private const int maxColliders = 20;
+    public int playerLayerMask;
+
+    private const int maxColliders = 30;
 
 
     private void Awake()
     {
+        playerLayerMask = LayerMask.NameToLayer("Player");
         BoidColour = new Color(UnityEngine.Random.Range(0.0f, 1.0f), UnityEngine.Random.Range(0.0f, 1.0f), UnityEngine.Random.Range(0.0f, 1.0f));
         CharacterController = GetComponent<CharacterController>();
         AdjacentObstacles = new Collider[maxColliders];
-        // transform.rotation = Quaternion.Euler(0,UnityEngine.Random.Range(0.0f, 360.0f),0);
     }
 
     void Update()
@@ -62,11 +64,15 @@ public class Boid : MonoBehaviour
     Vector3 GetSteeringDirection()
     {
         Vector3 overallSeperationDirection = Vector3.zero;
+
         Vector3 overallAlignmentDirection = Vector3.zero;
+
         Vector3 overallCohesionDirection = Vector3.zero;
         Vector3 averageAdjacentBoidsPosition = Vector3.zero;
+
         Vector3 surrondingColliderAvoidenceDirection = Vector3.zero;
         Vector3 forwardColliderAvoidenceDirection = Vector3.zero;
+        Vector3 playerAvoidenceDirection = Vector3.zero;
 
         // All boids found within the boids interaction radius and within its cone o vision.
         FindAdjacentBoids(BoidManager.Instance.QuadTreeManager);
@@ -98,19 +104,30 @@ public class Boid : MonoBehaviour
         }
 
         // Nearby colliders detected via the Overlap Sphere get their directions from the boid calculated towards the steering influence.
-        GetNearbyObstaclesHits();
-        foreach (Collider collider in AdjacentObstacles)
+        int amountFound = GetNearbyObstaclesHits();
+
+        for (int i = 0; i < amountFound; i++)
         {
-            if (collider == null)
+            if (AdjacentObstacles[i] == null)
             {
                 break;
             }
-            Vector3 pointToAvoid = collider.ClosestPoint(transform.position);
+
+            Vector3 pointToAvoid = AdjacentObstacles[i].ClosestPoint(transform.position);
             Vector3 directionToHit = pointToAvoid - transform.position;
             float distanceToHit = directionToHit.magnitude;
 
-            float avoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SurroundingColliderDetectionRadius);
-            surrondingColliderAvoidenceDirection -= avoidenceInfluence * directionToHit;
+            if (AdjacentObstacles[i].gameObject.layer == playerLayerMask)
+            {
+                Debug.Log("Player Layer Detected");
+                float playerAvoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SurroundingColliderDetectionRadius);
+                playerAvoidenceDirection -= playerAvoidenceInfluence * directionToHit;
+            }
+            else
+            {
+                float obstacleAvoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SurroundingColliderDetectionRadius);
+                surrondingColliderAvoidenceDirection -= obstacleAvoidenceInfluence * directionToHit;
+            }
         }
 
         // Nearby collider detected via the forward cast SphereCast get directions from the boid calculated towards the steering influence.
@@ -129,6 +146,7 @@ public class Boid : MonoBehaviour
         overallCohesionDirection = NormaliseSteering(overallCohesionDirection);
         surrondingColliderAvoidenceDirection = NormaliseSteering(surrondingColliderAvoidenceDirection);
         forwardColliderAvoidenceDirection = NormaliseSteering(forwardColliderAvoidenceDirection);
+        playerAvoidenceDirection = NormaliseSteering(playerAvoidenceDirection);
 
         // The final value of steering to be returned.
         Vector3 overallSteeringDirection = (
@@ -137,7 +155,8 @@ public class Boid : MonoBehaviour
             (overallAlignmentDirection * BoidManager.Instance.AlignmentSteerStrength) +
             (overallCohesionDirection * BoidManager.Instance.CohesionSteerStrength) +
             (surrondingColliderAvoidenceDirection * BoidManager.Instance.SurroundingColliderAvoidanceSteerStrength) + 
-            (forwardColliderAvoidenceDirection * BoidManager.Instance.ForwardColliderAvoidanceSteerStrength)
+            (forwardColliderAvoidenceDirection * BoidManager.Instance.ForwardColliderAvoidanceSteerStrength) +
+            (playerAvoidenceDirection * BoidManager.Instance.PlayerAvoidanceSteerStrength)
             ).normalized;
 
         return overallSteeringDirection;
@@ -256,14 +275,16 @@ public class Boid : MonoBehaviour
         AdjacentBoids.RemoveAll(boid => !ValidateBoidForInteraction(boid));
     }
 
-    void GetNearbyObstaclesHits()
+    int GetNearbyObstaclesHits()
     {
-        Physics.OverlapSphereNonAlloc(
-            transform.position, 
-            BoidManager.Instance.SurroundingColliderDetectionRadius, 
+        int obstaclesFound = Physics.OverlapSphereNonAlloc(
+            transform.position,
+            BoidManager.Instance.SurroundingColliderDetectionRadius,
             AdjacentObstacles,
-            BoidManager.Instance.ObstacleLayers
+            BoidManager.Instance.LayersToAvoid
             );
+
+        return obstaclesFound;
     }
 
     bool GetForwardObstaclesHit(out RaycastHit hit)
@@ -274,7 +295,7 @@ public class Boid : MonoBehaviour
             transform.forward,
             out hit,
             BoidManager.Instance.ForwardColliderDetectionDistance,
-            BoidManager.Instance.ObstacleLayers
+            BoidManager.Instance.LayersToAvoid
             );
 
         return foundHit;

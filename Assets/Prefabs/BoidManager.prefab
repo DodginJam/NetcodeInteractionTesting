@@ -58,7 +58,8 @@ MonoBehaviour:
   <ForwardColliderAvoidanceSteerStrength>k__BackingField: 1
   <ForwardColliderDetectionDistance>k__BackingField: 10
   <ForwardCastRadius>k__BackingField: 0.5
-  <ObstacleLayers>k__BackingField:
+  <PlayerAvoidanceSteerStrength>k__BackingField: 2
+  <LayersToAvoid>k__BackingField:
     serializedVersion: 2
     m_Bits: 640
 --- !u!114 &709583381451760201
