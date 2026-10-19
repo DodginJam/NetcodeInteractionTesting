@@ -14,7 +14,7 @@ public class IdleLoaded : MovementState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        // CheckQuadsForInteractableBoids for state transitions.
+        // Check for state transitions.
         if (IsMovementInputOccurring(stateController))
         {
             stateController.MovementStates.SwitchState(MovementStateManager.State.WalkLoaded, stateController);

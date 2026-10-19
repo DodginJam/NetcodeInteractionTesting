@@ -14,7 +14,7 @@ public class Walk : MovementState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        // CheckQuadsForInteractableBoids for state transitions.
+        // Check for state transitions.
         if (IsMovementInputOccurring(stateController))
         {
             if (stateController.Input.IsSprintPressed)

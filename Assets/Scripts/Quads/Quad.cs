@@ -121,7 +121,7 @@ public class Quad
     }
 
     /// <summary>
-    /// CheckQuadsForInteractableBoids the passed world space vector as whether it is contained within the world space of the quad.
+    /// Check the passed world space vector as whether it is contained within the world space of the quad.
     /// </summary>
     /// <param name="positionToCheck"></param>
     /// <returns></returns>

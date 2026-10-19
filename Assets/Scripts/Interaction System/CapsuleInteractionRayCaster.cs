@@ -72,7 +72,7 @@ public class CapsuleInteractionRayCaster : IInteractionRayCaster
                 continue;
             }
 
-            // CheckQuadsForInteractableBoids that the interactive object is not already in the list before it is added to prevent duplication.
+            // Check that the interactive object is not already in the list before it is added to prevent duplication.
             bool isAlreadyFound = false;
             for (int j = 0; j < resultingList.Count; j++)
             {
