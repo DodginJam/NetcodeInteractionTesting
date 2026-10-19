@@ -14,7 +14,7 @@ public class Idle : MovementState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        // Check for state transitions.
+        // CheckQuadsForInteractableBoids for state transitions.
         if (IsMovementInputOccurring(stateController))
         {
             {

@@ -12,6 +12,9 @@ public class Boid : MonoBehaviour
     private Color BoidColour
     { get; set; }
 
+    private List<Boid> AdjacentBoids
+    { get; set; }
+
     private void Awake()
     {
         BoidColour = new Color(UnityEngine.Random.Range(0.0f, 1.0f), UnityEngine.Random.Range(0.0f, 1.0f), UnityEngine.Random.Range(0.0f, 1.0f));
@@ -53,7 +56,7 @@ public class Boid : MonoBehaviour
     Vector3 GetSteeringDirection()
     {
         // All boids found within the boids interaction radius and within its cone o vision.
-        List<Boid> adjacentBoids = GetAdjacentBoids();
+        FindAdjacentBoids(BoidManager.Instance.QuadTreeManager);
         Collider[] adjacentObstaclesHits = GetNearbyObstaclesHits();
         Vector3[] forwardObstaclesHits = GetForwardObstaclesHits();
 
@@ -64,7 +67,7 @@ public class Boid : MonoBehaviour
         Vector3 surrondingColliderAvoidenceDirection = Vector3.zero;
         Vector3 forwardColliderAvoidenceDirection = Vector3.zero;
 
-        foreach (Boid adjacentBoid in adjacentBoids)
+        foreach (Boid adjacentBoid in AdjacentBoids)
         {
             Vector3 directionToBoid = adjacentBoid.transform.position - transform.position;
             float distanceToBoid = directionToBoid.magnitude;
@@ -83,10 +86,10 @@ public class Boid : MonoBehaviour
             averageAdjacentBoidsPosition += boidPosition;
         }
 
-        if (adjacentBoids.Count > 0)
+        if (AdjacentBoids.Count > 0)
         {
             // Get the average position of the adjacent boids.
-            averageAdjacentBoidsPosition /= adjacentBoids.Count;
+            averageAdjacentBoidsPosition /= AdjacentBoids.Count;
             // Add the direction to the average position of adjacent boids to the cohesion direction.
             overallCohesionDirection += averageAdjacentBoidsPosition - transform.position;
         }
@@ -171,7 +174,7 @@ public class Boid : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        if (BoidManager.Instance != null && BoidManager.Instance.AllBoids[0] == this)
+        if (BoidManager.Instance != null && BoidManager.Instance.GetAllBoids()[0] == this)
         {
             // Drawing the cone of vision on the Y Axis.
             float angleFromCentre = Mathf.Acos(BoidManager.Instance.ConeOfVisionDotProduct) * Mathf.Rad2Deg;
@@ -199,9 +202,38 @@ public class Boid : MonoBehaviour
         }
     }
 
-    List<Boid> GetAdjacentBoids()
+    void FindAdjacentBoids()
     {
-        return BoidManager.Instance.AllBoids.FindAll(ValidateBoidForInteraction);
+        // Handle clearing and null checking the adjacent boids list before finding boids.
+        if (AdjacentBoids == null)
+        {
+            AdjacentBoids = new List<Boid>();
+        }
+
+        if (AdjacentBoids.Count > 0)
+        {
+            AdjacentBoids.Clear();
+        }
+
+        AdjacentBoids.Clear();
+        AdjacentBoids = BoidManager.Instance.GetAllBoids().FindAll(ValidateBoidForInteraction);
+    }
+
+    void FindAdjacentBoids(QuadTreeManager manager)
+    {
+        // Handle clearing and null checking the adjacent boids list before finding boids.
+        if (AdjacentBoids == null)
+        {
+            AdjacentBoids = new List<Boid>();
+        }
+
+        if (AdjacentBoids.Count > 0)
+        {
+            AdjacentBoids.Clear();
+        }
+
+        manager.RootQuad.CheckQuadsForInteractableBoids(this, AdjacentBoids);
+        AdjacentBoids.RemoveAll(boid => !ValidateBoidForInteraction(boid));
     }
 
     Collider[] GetNearbyObstaclesHits()

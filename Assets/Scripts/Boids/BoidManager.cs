@@ -10,8 +10,8 @@ public class BoidManager : MonoBehaviour
     public static BoidManager Instance
     { get; private set; }
 
-    public List<Boid> AllBoids
-    { get; private set; }
+    private List<Boid> AllBoids
+    { get; set; }
 
     [field: SerializeField, Range(0, 20), Header("Sensors")]
     public float BoidRadiusOfInteraction
@@ -89,5 +89,10 @@ public class BoidManager : MonoBehaviour
             Debug.LogError("Quad Tree Manager not found on object.");
         }
 
+    }
+
+    public List<Boid> GetAllBoids()
+    {
+        return AllBoids;
     }
 }

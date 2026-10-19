@@ -10,15 +10,15 @@ public class QuadTreeManager : MonoBehaviour
     public float RootLength
     { get; private set; } = 100f;
 
-    public BoidManager BoidManager
-    { get; private set; }
+    private BoidManager BoidManager
+    { get; set; }
 
     [field: SerializeField, Min(1)]
     public int MinObjectsForDivision
     { get; private set; } = 4;
 
-    private Quad RootQuad
-    { get; set; }
+    public Quad RootQuad
+    { get; private set; }
 
     private List<Quad> AllQuads
     { get; set; } = new List<Quad>();
@@ -48,7 +48,7 @@ public class QuadTreeManager : MonoBehaviour
     {
         AllQuads.Clear();
         LeafNodes.Clear();
-        RootQuad.ProcessObjectsWithin(BoidManager.AllBoids, this, null);
+        RootQuad.ProcessObjectsWithin(BoidManager.GetAllBoids(), this, null);
     }
 
     public void AddToAllQuadsList(Quad quadToAdd)

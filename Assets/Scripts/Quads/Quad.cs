@@ -1,4 +1,4 @@
-// Ignore Spelling: Boid Boids
+// Ignore Spelling: Boid Boids Interactable
 
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,29 +8,35 @@ using UnityEngine;
 /// </summary>
 public class Quad
 {
-    public Vector3 WorldCenterPosition
-    { get; private set; }
+    private Vector3 WorldCenterPosition
+    { get; set; }
 
-    public float Length
-    { get; private set; }
+    private float Length
+    { get; set; }
 
-    public float Extents
-    { get; private set; }
+    private float Extents
+    { get; set; }
 
-    public Quad[] SubQuads
-    { get; private set; }
+    private Quad[] SubQuads
+    { get; set; }
 
-    public int MinObjectsForDivision
-    { get; private set; }
+    private int MinObjectsForDivision
+    { get; set; }
 
-    public List<Boid> ObjectsWithin
-    { get; private set; }
+    private List<Boid> ObjectsWithin
+    { get; set; }
 
-    public bool IsLeafNode
-    { get; private set; }
+    private bool IsLeafNode
+    { get; set; }
 
-    public Quad Parent
-    { get; private set; }
+    private Quad Parent
+    { get; set; }
+
+    private Vector2 ConfinesX
+    { get; set; }
+
+    private Vector2 ConfinesZ
+    { get; set; }
 
 
     /// <summary>
@@ -115,26 +121,20 @@ public class Quad
     }
 
     /// <summary>
-    /// Check the passed world space vector as whether it is contained within the world space of the quad.
+    /// CheckQuadsForInteractableBoids the passed world space vector as whether it is contained within the world space of the quad.
     /// </summary>
     /// <param name="positionToCheck"></param>
     /// <returns></returns>
-    bool IsPositionInConfines(Vector3 positionToCheck)
+    public bool IsPositionInConfines(Vector3 positionToCheck)
     {
-        float xSmall = WorldCenterPosition.x - Extents;
-        float xBig = WorldCenterPosition.x + Extents;
-
-        float zSmall = WorldCenterPosition.z - Extents;
-        float zBig = WorldCenterPosition.z + Extents;
-
-        bool withinXAxis = xSmall < positionToCheck.x && xBig > positionToCheck.x;
+        bool withinXAxis = GetConfinesX().x < positionToCheck.x && GetConfinesX().y > positionToCheck.x;
 
         if (!withinXAxis)
         {
             return false;
         }
 
-        bool withinZAxis = zSmall < positionToCheck.z && zBig > positionToCheck.z;
+        bool withinZAxis = GetConfinesZ().x < positionToCheck.z && GetConfinesZ().y > positionToCheck.z;
 
         if (!withinZAxis)
         {
@@ -142,6 +142,26 @@ public class Quad
         }
 
         return true;
+    }
+
+    Vector2 GetConfinesX()
+    {
+        if (ConfinesX == null || ConfinesX == Vector2.zero)
+        {
+            ConfinesX = new Vector2(WorldCenterPosition.x - Extents, WorldCenterPosition.x + Extents);
+        }
+
+        return ConfinesX;
+    }
+
+    Vector2 GetConfinesZ()
+    {
+        if (ConfinesZ == null || ConfinesZ == Vector2.zero)
+        {
+            ConfinesZ = new Vector2(WorldCenterPosition.z - Extents, WorldCenterPosition.z + Extents);
+        }
+
+        return ConfinesZ;
     }
 
     public Quad(Vector3 worldPosition, float length, int minObjectsForDivision)
@@ -175,5 +195,38 @@ public class Quad
     {
         IsLeafNode = false;
         ObjectsWithin?.Clear();
+    }
+
+    public void CheckQuadsForInteractableBoids(Boid boidToCheck, List<Boid> listOfBoidsToCheckForValidity)
+    {
+        Vector2 boidPosition2D = new Vector2(boidToCheck.transform.position.x, boidToCheck.transform.position.z);
+
+        Vector2 cloestPointOnQuad = new Vector2(
+            Mathf.Clamp(boidPosition2D.x, GetConfinesX().x, GetConfinesX().y),
+            Mathf.Clamp(boidPosition2D.y, GetConfinesZ().x, GetConfinesZ().y)
+            );
+
+        // Check if the boundaries of the boid interaction radius lies within the quad area.
+        bool doesQuadAndBoundInteractionRadiusOverlap = Vector2.Distance(boidPosition2D, cloestPointOnQuad) <= BoidManager.Instance.BoidRadiusOfInteraction;
+
+        if (!doesQuadAndBoundInteractionRadiusOverlap)
+        {
+            return;
+        }
+
+        if (IsLeafNode)
+        {
+            listOfBoidsToCheckForValidity.AddRange(this?.ObjectsWithin);
+        }
+        else
+        {
+            if (SubQuads != null)
+            {
+                foreach (Quad quad in SubQuads)
+                {
+                    quad.CheckQuadsForInteractableBoids(boidToCheck, listOfBoidsToCheckForValidity);
+                }
+            }
+        }
     }
 }
