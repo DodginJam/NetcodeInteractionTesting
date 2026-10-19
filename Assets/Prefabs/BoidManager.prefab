@@ -59,7 +59,7 @@ MonoBehaviour:
   <ForwardColliderDetectionDistance>k__BackingField: 5
   <ObstacleLayers>k__BackingField:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 640
 --- !u!114 &709583381451760201
 MonoBehaviour:
   m_ObjectHideFlags: 0
