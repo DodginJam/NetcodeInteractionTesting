@@ -207,7 +207,7 @@ public class Quad
             );
 
         // Check if the boundaries of the boid interaction radius lies within the quad area.
-        bool doesQuadAndBoundInteractionRadiusOverlap = Vector2.Distance(boidPosition2D, cloestPointOnQuad) <= BoidManager.Instance.BoidRadiusOfInteraction;
+        bool doesQuadAndBoundInteractionRadiusOverlap = (boidPosition2D - cloestPointOnQuad).sqrMagnitude <= BoidManager.Instance.BoidRadiusOfInteraction * BoidManager.Instance.BoidRadiusOfInteraction;
 
         if (!doesQuadAndBoundInteractionRadiusOverlap)
         {
