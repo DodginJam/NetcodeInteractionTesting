@@ -63,6 +63,8 @@ public class QuadTreeManager : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        Gizmos.DrawWireCube(this.transform.position, new Vector3(RootLength, 0, RootLength));
+
         if (EditorApplication.isPlaying)
         {
             //Debug.ClearDeveloperConsole();

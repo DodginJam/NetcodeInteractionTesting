@@ -1,7 +1,6 @@
 // Ignore Spelling: Boid Boids Colour
 
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class Boid : MonoBehaviour
@@ -18,7 +17,7 @@ public class Boid : MonoBehaviour
     private Collider[] AdjacentObstacles
     {  get; set; }
 
-    public int playerLayerMask;
+    private int playerLayerMask;
 
     private const int maxColliders = 30;
 
