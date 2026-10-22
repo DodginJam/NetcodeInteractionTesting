@@ -16,12 +16,12 @@ public abstract class MovementState : BaseState
     /// <param name="movementSpeedValue"></param>
     /// <param name="stateController"></param>
     /// <param name="movementVector"></param>
-    /// <param name="reNormaliseMovementValues"></param>
-    protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector, bool reNormaliseMovementValues = false)
+    /// <param name="reNormalizeMovementValues"></param>
+    protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector, bool reNormalizeMovementValues = false)
     {
         movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]);
 
-        if (reNormaliseMovementValues)
+        if (reNormalizeMovementValues)
         {
              movementVector.Normalize();
         }

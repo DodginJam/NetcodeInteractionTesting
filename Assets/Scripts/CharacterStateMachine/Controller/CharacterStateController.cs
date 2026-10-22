@@ -38,6 +38,8 @@ public class CharacterStateController : BaseStateController
         ActionStates.UpdateCurrentState(this);
         MovementStates.UpdateCurrentState(this);
 
+        Debug.Log(Character.velocity);
+
         // Debug.Log($"Movement State: {MovementStates.CurrentState.ToString()}");
         // Debug.Log($"Action State: {ActionStates.CurrentState.ToString()}");
     }

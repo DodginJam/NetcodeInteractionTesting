@@ -35,6 +35,22 @@ public class Boid : MonoBehaviour
         OnUpdate();
     }
 
+    async void CheckForTaskRequest()
+    {
+        await Caller();
+    }
+
+    async Awaitable Caller()
+    {
+        await Awaitable.BackgroundThreadAsync();
+
+        
+
+        await Awaitable.MainThreadAsync();
+
+        Debug.Log("Task Complete");
+    }
+
     void OnUpdate()
     {
         // Get the direction for the boid to turn towards.
@@ -118,7 +134,7 @@ public class Boid : MonoBehaviour
 
             if (AdjacentObstacles[i].gameObject.layer == playerLayerMask)
             {
-                Debug.Log("Player Layer Detected");
+                // Debug.Log("Player Layer Detected");
                 float playerAvoidenceInfluence = GetClampedNormalisedDistance(distanceToHit, BoidManager.Instance.SurroundingColliderDetectionRadius);
                 playerAvoidenceDirection -= playerAvoidenceInfluence * directionToHit;
             }
