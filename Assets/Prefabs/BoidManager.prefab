@@ -47,21 +47,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoidManager
   <BoidRadiusOfInteraction>k__BackingField: 7
   <ConeOfVisionDotProduct>k__BackingField: -0.75
-  <ForwardMovementSpeed>k__BackingField: 15
-  <RotationSpeed>k__BackingField: 300
-  <SeparationRadius>k__BackingField: 4
+  <ForwardMovementSpeed>k__BackingField: 6.04
+  <RotationSpeed>k__BackingField: 574
+  <SeparationRadius>k__BackingField: 3
   <SeparationSteerStrength>k__BackingField: 1
-  <AlignmentSteerStrength>k__BackingField: 1
-  <CohesionSteerStrength>k__BackingField: 1
+  <AlignmentSteerStrength>k__BackingField: 0.866
+  <CohesionSteerStrength>k__BackingField: 0.886
   <SurroundingColliderAvoidanceSteerStrength>k__BackingField: 1
-  <SurroundingColliderDetectionRadius>k__BackingField: 2
+  <SurroundingColliderDetectionRadius>k__BackingField: 5
   <ForwardColliderAvoidanceSteerStrength>k__BackingField: 1
   <ForwardColliderDetectionDistance>k__BackingField: 10
-  <ForwardCastRadius>k__BackingField: 0.5
+  <ForwardCastRadius>k__BackingField: 0.85
   <PlayerAvoidanceSteerStrength>k__BackingField: 2
-  <LayersToAvoid>k__BackingField:
+  <LayersToAvoidCollision>k__BackingField:
     serializedVersion: 2
-    m_Bits: 640
+    m_Bits: 2944
 --- !u!114 &709583381451760201
 MonoBehaviour:
   m_ObjectHideFlags: 0
