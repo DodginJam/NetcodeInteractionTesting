@@ -193,13 +193,13 @@ GameObject:
   - component: {fileID: 16545112}
   - component: {fileID: 16545111}
   - component: {fileID: 16545110}
-  m_Layer: 0
-  m_Name: Interactable (3)
+  m_Layer: 11
+  m_Name: InteractiveObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &16545110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,7 +301,7 @@ Transform:
   m_GameObject: {fileID: 16545109}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.09262, y: 0.5, z: -124.38583}
+  m_LocalPosition: {x: 3.09262, y: 0.5, z: 5.1141663}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -493,13 +493,13 @@ GameObject:
   - component: {fileID: 46382989}
   - component: {fileID: 46382988}
   - component: {fileID: 46382987}
-  m_Layer: 0
-  m_Name: Interactable (4)
+  m_Layer: 11
+  m_Name: InteractiveObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &46382987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -601,7 +601,7 @@ Transform:
   m_GameObject: {fileID: 46382986}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.6573801, y: 0.5, z: -120.38583}
+  m_LocalPosition: {x: -0.6573801, y: 0.5, z: 9.114166}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -732,13 +732,13 @@ GameObject:
   - component: {fileID: 54844523}
   - component: {fileID: 54844522}
   - component: {fileID: 54844521}
-  m_Layer: 0
-  m_Name: Interactable (2)
+  m_Layer: 11
+  m_Name: InteractiveObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &54844521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -840,7 +840,7 @@ Transform:
   m_GameObject: {fileID: 54844520}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.59262, y: 0.5, z: -124.38583}
+  m_LocalPosition: {x: 5.59262, y: 0.5, z: 5.1141663}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -917,7 +917,7 @@ GameObject:
   m_Component:
   - component: {fileID: 160475827}
   m_Layer: 9
-  m_Name: Wall1 (1)
+  m_Name: WallGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1338,10 +1338,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   <CharacterToFollow>k__BackingField: {fileID: 1911038001}
   <BasePositionOffset>k__BackingField: {x: 0, y: 20, z: -15}
-  <BaseRotationOffset>k__BackingField: {x: 0, y: 0, z: 0, w: 0}
   <LookAheadDistance>k__BackingField: 5
-  <CameraMoveSpeed>k__BackingField: 1
-  <CameraRotationSpeed>k__BackingField: 1
+  <BaseMoveSpeed>k__BackingField: 1
+  <MaxRateOfAcceleration>k__BackingField: 1
 --- !u!1 &339651320
 GameObject:
   m_ObjectHideFlags: 0
@@ -2052,13 +2051,13 @@ GameObject:
   - component: {fileID: 410476132}
   - component: {fileID: 410476131}
   - component: {fileID: 410476135}
-  m_Layer: 0
-  m_Name: Interactable
+  m_Layer: 11
+  m_Name: InteractiveObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &410476131
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2146,7 +2145,7 @@ Transform:
   m_GameObject: {fileID: 410476130}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.34262, y: 0.5, z: -123.88583}
+  m_LocalPosition: {x: 4.34262, y: 0.5, z: 5.6141663}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2400,7 +2399,7 @@ GameObject:
   m_Component:
   - component: {fileID: 491069595}
   m_Layer: 9
-  m_Name: Wall1
+  m_Name: WallGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2557,7 +2556,7 @@ GameObject:
   m_Component:
   - component: {fileID: 737452299}
   m_Layer: 9
-  m_Name: Wall1 (2)
+  m_Name: WallGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4658,13 +4657,13 @@ GameObject:
   - component: {fileID: 1637928313}
   - component: {fileID: 1637928312}
   - component: {fileID: 1637928311}
-  m_Layer: 0
-  m_Name: Interactable (1)
+  m_Layer: 11
+  m_Name: InteractiveObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1637928311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4766,7 +4765,7 @@ Transform:
   m_GameObject: {fileID: 1637928310}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.34262, y: 0.5, z: -125.13583}
+  m_LocalPosition: {x: 4.34262, y: 0.5, z: 4.3641663}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5555,7 +5554,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1850530224}
   m_Layer: 9
-  m_Name: Wall1 (3)
+  m_Name: WallGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6188,13 +6187,13 @@ GameObject:
   - component: {fileID: 2110020317}
   - component: {fileID: 2110020316}
   - component: {fileID: 2110020315}
-  m_Layer: 0
-  m_Name: Interactable (5)
+  m_Layer: 11
+  m_Name: InteractiveObstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2110020315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6296,7 +6295,7 @@ Transform:
   m_GameObject: {fileID: 2110020314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8426199, y: 0.5, z: -121.63583}
+  m_LocalPosition: {x: 1.8426199, y: 0.5, z: 7.8641663}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6537,6 +6536,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5556794418543534403, guid: 61cf0d50221819a479475dc4fe65ce2c, type: 3}
+      propertyPath: <LayersToAvoid>k__BackingField.m_Bits
+      value: 2688
+      objectReference: {fileID: 0}
+    - target: {fileID: 5556794418543534403, guid: 61cf0d50221819a479475dc4fe65ce2c, type: 3}
+      propertyPath: <LayersToAvoidCollision>k__BackingField.m_Bits
+      value: 2944
+      objectReference: {fileID: 0}
     - target: {fileID: 6095053949445782792, guid: 61cf0d50221819a479475dc4fe65ce2c, type: 3}
       propertyPath: m_Name
       value: BoidManager
@@ -6558,10 +6565,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7035131581746031758, guid: 8c6ee6f4927e15047a88768cedd1fb90, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 0092835e134f1dc4db7e210d49f4f41e, type: 2}
     - target: {fileID: 7452398182429739228, guid: 8c6ee6f4927e15047a88768cedd1fb90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6602,10 +6605,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7693901766806877464, guid: 8c6ee6f4927e15047a88768cedd1fb90, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 4bd4dbb2b2c1ccf4e8942892610a446e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6619,14 +6618,14 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 330585546}
   - {fileID: 7137732534618950274}
+  - {fileID: 6345310600952466467}
+  - {fileID: 2112465772}
   - {fileID: 410476134}
   - {fileID: 46382991}
   - {fileID: 1637928315}
   - {fileID: 54844525}
   - {fileID: 16545114}
   - {fileID: 2110020319}
-  - {fileID: 6345310600952466467}
-  - {fileID: 2112465772}
   - {fileID: 1956335803061966500}
   - {fileID: 796994729}
   - {fileID: 495500118}

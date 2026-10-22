@@ -69,8 +69,11 @@ public class BoidManager : MonoBehaviour
     public float PlayerAvoidanceSteerStrength
     { get; private set; } = 2;
 
+    /// <summary>
+    /// The layers from which the boid will treat as objects to avoid collision with. This is separate from the boids already established separation behavior which is for boid avoiding boid behavior. 
+    /// </summary>
     [field: SerializeField, Space(10f)]
-    public LayerMask LayersToAvoid
+    public LayerMask LayersToAvoidCollision
     { get; private set; }
 
     public QuadTreeManager QuadTreeManager

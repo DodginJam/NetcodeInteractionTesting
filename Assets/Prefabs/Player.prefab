@@ -158,7 +158,7 @@ MonoBehaviour:
       <Priority>k__BackingField: 4
   <LayersToCheck>k__BackingField:
     serializedVersion: 2
-    m_Bits: 1651
+    m_Bits: 3969
 --- !u!143 &8140168329885807224
 CharacterController:
   m_ObjectHideFlags: 0
@@ -250,7 +250,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 4bd4dbb2b2c1ccf4e8942892610a446e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -404,7 +404,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 0092835e134f1dc4db7e210d49f4f41e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

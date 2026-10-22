@@ -296,7 +296,7 @@ public class Boid : MonoBehaviour
             transform.position,
             BoidManager.Instance.SurroundingColliderDetectionRadius,
             AdjacentObstacles,
-            BoidManager.Instance.LayersToAvoid
+            BoidManager.Instance.LayersToAvoidCollision
             );
 
         return obstaclesFound;
@@ -310,7 +310,7 @@ public class Boid : MonoBehaviour
             transform.forward,
             out hit,
             BoidManager.Instance.ForwardColliderDetectionDistance,
-            BoidManager.Instance.LayersToAvoid
+            BoidManager.Instance.LayersToAvoidCollision
             );
 
         return foundHit;
