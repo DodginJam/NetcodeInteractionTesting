@@ -15434,10 +15434,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boid
       objectReference: {fileID: 0}
-    - target: {fileID: 7905878420812704749, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8399428200897490290, guid: 67290226d74d03043abc61b62cf7a5e3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 48.595028
