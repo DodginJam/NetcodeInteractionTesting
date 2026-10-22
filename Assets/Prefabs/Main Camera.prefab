@@ -68,7 +68,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -151,7 +151,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   <CharacterToFollow>k__BackingField: {fileID: 0}
-  <BasePositionOffset>k__BackingField: {x: 0, y: 20, z: -15}
-  <MaxLookAheadDistance>k__BackingField: 5
+  <BasePositionOffset>k__BackingField: {x: 0, y: 55, z: -50}
+  <MaxLookAheadDistance>k__BackingField: 2.5
   <BaseMoveSpeed>k__BackingField: 1
   <MaxRateOfAcceleration>k__BackingField: 0.5
+  <RotationSpeed>k__BackingField: 5

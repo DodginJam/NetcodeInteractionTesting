@@ -27,15 +27,37 @@ public class CameraController : MonoBehaviour
     private float TimeMoving
     { get; set; }
 
+    [field: SerializeField]
+    public float RotationSpeed
+    { get; private set; } = 1.0f;
+
 
     private void Awake()
     {
         transform.LookAt(CharacterToFollow.transform);
-        transform.position = GetFuturePosition(Vector3.zero, 0);
+        transform.position = GetFuturePosition(Vector3.zero, 0, BasePositionOffset);
     }
 
     // Update is called once per frame
     void LateUpdate()
+    {
+        CameraMovement();
+
+        if (CharacterToFollow.velocity != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(GetFuturePosition(CharacterToFollow.velocity.normalized, MaxLookAheadDistance, Vector3.zero) - this.transform.position).normalized;
+
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, RotationSpeed * Time.deltaTime);
+        }
+        else
+        {
+            Quaternion lookRotation = Quaternion.LookRotation((CharacterToFollow.transform.position - this.transform.position).normalized);
+
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, RotationSpeed * Time.deltaTime);
+        }
+    }
+
+    public void CameraMovement()
     {
         Vector3 startPosition = transform.position;
         Vector3 endposition;
@@ -50,7 +72,7 @@ public class CameraController : MonoBehaviour
             float lookDistance = Mathf.Clamp(TimeMoving * MaxLookAheadDistance, 0, MaxLookAheadDistance);
             Debug.Log(lookDistance);
 
-            endposition = GetFuturePosition(CharacterToFollow.velocity.normalized, lookDistance);
+            endposition = GetFuturePosition(CharacterToFollow.velocity.normalized, lookDistance, BasePositionOffset);
             moveSpeed = BaseMoveSpeed * CharacterToFollow.velocity.magnitude * rateOfAcceleration;
             transform.position = Vector3.Lerp(startPosition, endposition, Time.deltaTime * moveSpeed);
         }
@@ -58,15 +80,14 @@ public class CameraController : MonoBehaviour
         {
             TimeMoving = 0;
 
-            endposition = GetFuturePosition(Vector3.zero, 0);
+            endposition = GetFuturePosition(Vector3.zero, 0, BasePositionOffset);
             moveSpeed = BaseMoveSpeed * Vector3.one.magnitude;
             transform.position = Vector3.Lerp(startPosition, endposition, Time.deltaTime * moveSpeed);
         }
-
     }
 
-    public Vector3 GetFuturePosition(Vector3 directionToLookAhead, float distanceToLookAhead)
+    public Vector3 GetFuturePosition(Vector3 directionToLookAhead, float distanceToLookAhead, Vector3 basePositionOffset)
     {
-        return CharacterToFollow.transform.position + (directionToLookAhead * distanceToLookAhead) + BasePositionOffset;
+        return CharacterToFollow.transform.position + (directionToLookAhead * distanceToLookAhead) + basePositionOffset;
     }
 }
