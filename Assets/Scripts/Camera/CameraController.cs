@@ -13,7 +13,7 @@ public class CameraController : MonoBehaviour
     { get; private set; }
 
     [field: SerializeField]
-    public float LookAheadDistance
+    public float MaxLookAheadDistance
     { get; private set; } = 5.0f;
 
     [field: SerializeField]
@@ -23,9 +23,6 @@ public class CameraController : MonoBehaviour
     [field: SerializeField]
     public float MaxRateOfAcceleration
     { get; private set; }
-
-    private float RateOfAcceleration
-    { get; set; }
 
     private float TimeMoving
     { get; set; }
@@ -47,11 +44,14 @@ public class CameraController : MonoBehaviour
         if (CharacterToFollow.velocity != Vector3.zero)
         {
             TimeMoving += Time.deltaTime;
-            RateOfAcceleration = Mathf.Clamp(TimeMoving * MaxRateOfAcceleration, 0, MaxRateOfAcceleration);
-            Debug.Log(RateOfAcceleration);
+            float rateOfAcceleration = Mathf.Clamp(TimeMoving * MaxRateOfAcceleration, 0, MaxRateOfAcceleration);
+            Debug.Log(rateOfAcceleration);
 
-            endposition = GetFuturePosition(CharacterToFollow.velocity.normalized, LookAheadDistance);
-            moveSpeed = BaseMoveSpeed * CharacterToFollow.velocity.magnitude * RateOfAcceleration;
+            float lookDistance = Mathf.Clamp(TimeMoving * MaxLookAheadDistance, 0, MaxLookAheadDistance);
+            Debug.Log(lookDistance);
+
+            endposition = GetFuturePosition(CharacterToFollow.velocity.normalized, lookDistance);
+            moveSpeed = BaseMoveSpeed * CharacterToFollow.velocity.magnitude * rateOfAcceleration;
             transform.position = Vector3.Lerp(startPosition, endposition, Time.deltaTime * moveSpeed);
         }
         else
