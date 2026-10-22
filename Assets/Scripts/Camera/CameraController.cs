@@ -43,6 +43,11 @@ public class CameraController : MonoBehaviour
     {
         CameraMovement();
 
+        CameraRotation();
+    }
+
+    public void CameraRotation()
+    {
         if (CharacterToFollow.velocity != Vector3.zero)
         {
             Quaternion lookRotation = Quaternion.LookRotation(GetFuturePosition(CharacterToFollow.velocity.normalized, MaxLookAheadDistance, Vector3.zero) - this.transform.position).normalized;
@@ -67,10 +72,10 @@ public class CameraController : MonoBehaviour
         {
             TimeMoving += Time.deltaTime;
             float rateOfAcceleration = Mathf.Clamp(TimeMoving * MaxRateOfAcceleration, 0, MaxRateOfAcceleration);
-            Debug.Log(rateOfAcceleration);
+            // Debug.Log(rateOfAcceleration);
 
             float lookDistance = Mathf.Clamp(TimeMoving * MaxLookAheadDistance, 0, MaxLookAheadDistance);
-            Debug.Log(lookDistance);
+            // Debug.Log(lookDistance);
 
             endposition = GetFuturePosition(CharacterToFollow.velocity.normalized, lookDistance, BasePositionOffset);
             moveSpeed = BaseMoveSpeed * CharacterToFollow.velocity.magnitude * rateOfAcceleration;
