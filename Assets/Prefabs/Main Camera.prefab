@@ -152,7 +152,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   <CharacterToFollow>k__BackingField: {fileID: 0}
   <BasePositionOffset>k__BackingField: {x: 0, y: 55, z: -50}
+  <MinDistance>k__BackingField: 10
+  <MaxDistance>k__BackingField: 100
+  <ZoomLevel>k__BackingField: 0.5
   <MaxLookAheadDistance>k__BackingField: 2.5
   <BaseMoveSpeed>k__BackingField: 1
   <MaxRateOfAcceleration>k__BackingField: 0.5
   <RotationSpeed>k__BackingField: 5
+  <PlayerInputReader>k__BackingField: {fileID: 0}

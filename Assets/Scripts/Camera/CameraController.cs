@@ -12,11 +12,29 @@ public class CameraController : MonoBehaviour
     public Vector3 BasePositionOffset
     { get; private set; }
 
+    private Vector3 BasePositionOffset_Min
+    { get; set; }
+
+    private Vector3 BasePositionOffset_Max
+    { get; set; }
+
+    [field: SerializeField, Header("Positional Offsets - Zoom")]
+    public float MinDistance
+    { get; private set; }
+
     [field: SerializeField]
+    public float MaxDistance
+    { get; private set; }
+
+    [field: SerializeField, Range(0, 1)]
+    public float ZoomLevel
+    { get; private set; } = 0.5f;
+
+    [field: SerializeField, Header("Positional Offsets - Look Ahead")]
     public float MaxLookAheadDistance
     { get; private set; } = 5.0f;
 
-    [field: SerializeField]
+    [field: SerializeField, Header("Movement Values")]
     public float BaseMoveSpeed
     { get; private set; } = 1.0f;
 
@@ -27,21 +45,46 @@ public class CameraController : MonoBehaviour
     private float TimeMoving
     { get; set; }
 
-    [field: SerializeField]
+    [field: SerializeField, Header("Rotation Values")]
     public float RotationSpeed
     { get; private set; } = 1.0f;
 
+    [field: SerializeField, Header("External References")]
+    public PlayerInputReader PlayerInputReader
+    { get; private set; }
 
     private void Awake()
     {
-        transform.LookAt(CharacterToFollow.transform);
+        transform.LookAt(GetLookAtPosition());
         transform.position = GetFuturePosition(Vector3.zero, 0, BasePositionOffset);
+
+        Vector3 direction = (GetLookAtPosition() - transform.position).normalized;
+
+        BasePositionOffset_Min = GetLookAtPosition() - direction * MinDistance;
+        BasePositionOffset_Max = GetLookAtPosition() - direction * MaxDistance;
+
+        OnCameraScroll(0);
+    }
+
+    private void OnEnable()
+    {
+        PlayerInputReader.OnCameraScroll += OnCameraScroll;
+    }
+
+    private void OnDisable()
+    {
+        PlayerInputReader.OnCameraScroll -= OnCameraScroll;
+    }
+
+    public Vector3 GetLookAtPosition()
+    {
+        return CharacterToFollow.transform.position + (Vector3.up * (CharacterToFollow.height / 2));
     }
 
     // Update is called once per frame
     void LateUpdate()
     {
-        CameraMovement();
+        CameraLookAheadMovement();
 
         CameraRotation();
     }
@@ -56,13 +99,13 @@ public class CameraController : MonoBehaviour
         }
         else
         {
-            Quaternion lookRotation = Quaternion.LookRotation((CharacterToFollow.transform.position - this.transform.position).normalized);
+            Quaternion lookRotation = Quaternion.LookRotation((GetLookAtPosition() - this.transform.position).normalized);
 
             transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, RotationSpeed * Time.deltaTime);
         }
     }
 
-    public void CameraMovement()
+    public void CameraLookAheadMovement()
     {
         Vector3 startPosition = transform.position;
         Vector3 endposition;
@@ -91,8 +134,19 @@ public class CameraController : MonoBehaviour
         }
     }
 
+    void OnCameraScroll(int zoomInput)
+    {
+        float incrementValue = 0.1f;
+
+        ZoomLevel = Mathf.Clamp(ZoomLevel + (zoomInput * incrementValue), 0, 1);
+
+        Vector3 lerpedPosition = Vector3.Lerp(BasePositionOffset_Min, BasePositionOffset_Max, ZoomLevel);
+
+        BasePositionOffset = new Vector3(0, lerpedPosition.y, lerpedPosition.z);
+    }
+
     public Vector3 GetFuturePosition(Vector3 directionToLookAhead, float distanceToLookAhead, Vector3 basePositionOffset)
     {
-        return CharacterToFollow.transform.position + (directionToLookAhead * distanceToLookAhead) + basePositionOffset;
+        return GetLookAtPosition() + (directionToLookAhead * distanceToLookAhead) + basePositionOffset;
     }
 }

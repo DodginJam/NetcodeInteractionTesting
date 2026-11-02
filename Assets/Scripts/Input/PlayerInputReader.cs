@@ -17,7 +17,9 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
     { get; private set; }
 
     public bool IsInteractionTapped
-    {  get; private set; }
+    { get; private set; }
+
+    public event Action<int> OnCameraScroll;
 
     private void Awake()
     {
@@ -90,6 +92,19 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
             IsSprintPressed = false;
         }
     }
+
+    public void OnCameraView(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            int valueAsInt = (int)context.ReadValue<float>();
+            OnCameraScroll?.Invoke(valueAsInt);
+
+            Perform?.Invoke();
+        }
+    }
+
+    public event Action Perform;
 
     public void OnPrevious(InputAction.CallbackContext context)
     {

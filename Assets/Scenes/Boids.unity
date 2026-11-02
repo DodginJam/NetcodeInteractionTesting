@@ -14576,6 +14576,17 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 8140168329885807224, guid: 8c6ee6f4927e15047a88768cedd1fb90, type: 3}
   m_PrefabInstance: {fileID: 7137732534618950274}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1911038004 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7321979947376433717, guid: 8c6ee6f4927e15047a88768cedd1fb90, type: 3}
+  m_PrefabInstance: {fileID: 7137732534618950274}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a86823a5a1a76154bb94447555e5c250, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
 --- !u!1001 &1912769707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16606,7 +16617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4633633137234490794, guid: d36b44c436ade9849a9521a132f15dbd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -51.25
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 4633633137234490794, guid: d36b44c436ade9849a9521a132f15dbd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -16644,6 +16655,10 @@ PrefabInstance:
       propertyPath: <CharacterToFollow>k__BackingField
       value: 
       objectReference: {fileID: 1911038001}
+    - target: {fileID: 8968152673981174371, guid: d36b44c436ade9849a9521a132f15dbd, type: 3}
+      propertyPath: <PlayerInputReader>k__BackingField
+      value: 
+      objectReference: {fileID: 1911038004}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
