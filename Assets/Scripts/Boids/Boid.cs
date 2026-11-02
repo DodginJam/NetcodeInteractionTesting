@@ -35,22 +35,6 @@ public class Boid : MonoBehaviour
         OnUpdate();
     }
 
-    async void CheckForTaskRequest()
-    {
-        await Caller();
-    }
-
-    async Awaitable Caller()
-    {
-        await Awaitable.BackgroundThreadAsync();
-
-        
-
-        await Awaitable.MainThreadAsync();
-
-        Debug.Log("Task Complete");
-    }
-
     void OnUpdate()
     {
         // Get the direction for the boid to turn towards.

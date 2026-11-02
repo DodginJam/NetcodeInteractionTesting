@@ -53,15 +53,20 @@ public class CameraController : MonoBehaviour
     public PlayerInputReader PlayerInputReader
     { get; private set; }
 
+    private Vector3 CharacterControllerCentre
+    { get; set; }
+
     private void Awake()
     {
-        transform.LookAt(GetLookAtPosition());
+        CharacterControllerCentre = GetCharacterControllerCenter();
+
+        transform.LookAt(CharacterControllerCentre);
         transform.position = GetFuturePosition(Vector3.zero, 0, BasePositionOffset);
 
-        Vector3 direction = (GetLookAtPosition() - transform.position).normalized;
+        Vector3 direction = (CharacterControllerCentre - transform.position).normalized;
 
-        BasePositionOffset_Min = GetLookAtPosition() - direction * MinDistance;
-        BasePositionOffset_Max = GetLookAtPosition() - direction * MaxDistance;
+        BasePositionOffset_Min = CharacterControllerCentre - direction * MinDistance;
+        BasePositionOffset_Max = CharacterControllerCentre - direction * MaxDistance;
 
         OnCameraScroll(0);
     }
@@ -76,14 +81,11 @@ public class CameraController : MonoBehaviour
         PlayerInputReader.OnCameraScroll -= OnCameraScroll;
     }
 
-    public Vector3 GetLookAtPosition()
-    {
-        return CharacterToFollow.transform.position + (Vector3.up * (CharacterToFollow.height / 2));
-    }
-
     // Update is called once per frame
     void LateUpdate()
     {
+        CharacterControllerCentre = GetCharacterControllerCenter();
+
         CameraLookAheadMovement();
 
         CameraRotation();
@@ -99,7 +101,7 @@ public class CameraController : MonoBehaviour
         }
         else
         {
-            Quaternion lookRotation = Quaternion.LookRotation((GetLookAtPosition() - this.transform.position).normalized);
+            Quaternion lookRotation = Quaternion.LookRotation((CharacterControllerCentre - this.transform.position).normalized);
 
             transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, RotationSpeed * Time.deltaTime);
         }
@@ -147,6 +149,11 @@ public class CameraController : MonoBehaviour
 
     public Vector3 GetFuturePosition(Vector3 directionToLookAhead, float distanceToLookAhead, Vector3 basePositionOffset)
     {
-        return GetLookAtPosition() + (directionToLookAhead * distanceToLookAhead) + basePositionOffset;
+        return CharacterControllerCentre + (directionToLookAhead * distanceToLookAhead) + basePositionOffset;
+    }
+
+    public Vector3 GetCharacterControllerCenter()
+    {
+        return CharacterToFollow.transform.position + (Vector3.up * (CharacterToFollow.height / 2));
     }
 }
