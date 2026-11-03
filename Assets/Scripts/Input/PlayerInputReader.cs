@@ -2,27 +2,20 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActions
+public class PlayerInputReader : InputReader, InputSystem_Actions.IPlayerActions
 {
-    private InputSystem_Actions InputSystemActions;                  
-    private InputSystem_Actions.PlayerActions PlayerActions;   
-
-    public Vector2 MovementValues
-    {  get; private set; }
+    private InputSystem_Actions InputSystemActions;
+    private InputSystem_Actions.PlayerActions PlayerActions;
 
     public Vector2 LookValues
     { get; private set; }
 
-    public bool IsSprintPressed
-    { get; private set; }
-
-    public bool IsInteractionTapped
-    { get; private set; }
-
     public event Action<int> OnCameraScroll;
 
-    private void Awake()
+    public override void Awake()
     {
+        base.Awake();
+
         InputSystemActions = new InputSystem_Actions();
         PlayerActions = InputSystemActions.Player;
         PlayerActions.AddCallbacks(this);
@@ -99,12 +92,8 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
         {
             int valueAsInt = (int)context.ReadValue<float>();
             OnCameraScroll?.Invoke(valueAsInt);
-
-            Perform?.Invoke();
         }
     }
-
-    public event Action Perform;
 
     public void OnPrevious(InputAction.CallbackContext context)
     {
@@ -114,10 +103,5 @@ public class PlayerInputReader : MonoBehaviour, InputSystem_Actions.IPlayerActio
     public void OnNext(InputAction.CallbackContext context)
     {
 
-    }
-
-    public void ResetInteractionFlag()
-    {
-        IsInteractionTapped = false;
     }
 }

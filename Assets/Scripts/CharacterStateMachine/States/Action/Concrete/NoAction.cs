@@ -14,7 +14,7 @@ public class NoAction : ActionState
 
     public override void OnUpdate(CharacterStateController stateController)
     {
-        if (stateController.Input.IsInteractionTapped == true)
+        if (stateController.Input.GetInteractionTapped() == true)
         {
             stateController.Input.ResetInteractionFlag();
             stateController.ActionStates.SwitchState(ActionStateManager.State.TryInteracting, stateController);

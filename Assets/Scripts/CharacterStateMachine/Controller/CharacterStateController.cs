@@ -4,19 +4,7 @@ using UnityEngine;
 
 public class CharacterStateController : BaseStateController
 {
-    public PlayerInputReader Input
-    { get; private set; }
-
-    public CharacterController Character
-    { get; private set; }
-
     public InteractionController Interaction
-    { get; private set; }
-
-    public MovementStateManager MovementStates
-    { get; private set; }
-
-    public ActionStateManager ActionStates
     { get; private set; }
 
     private void Awake()
@@ -52,10 +40,7 @@ public class CharacterStateController : BaseStateController
 
     protected override void InitialiseController()
     {
-        Input = Utilities.FindComponentDebug<PlayerInputReader>(this);
-        Character = Utilities.FindComponentDebug<CharacterController>(this);
+        base.InitialiseController();
         Interaction = Utilities.FindComponentDebug<InteractionController>(this);
-        MovementStates = new MovementStateManager();
-        ActionStates = new ActionStateManager();
     }
 }

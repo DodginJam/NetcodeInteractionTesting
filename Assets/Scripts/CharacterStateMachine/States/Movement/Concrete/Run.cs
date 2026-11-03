@@ -17,7 +17,7 @@ public class Run : MovementState
         // Check for state transitions.
         if (IsMovementInputOccurring(stateController))
         {
-            if (!stateController.Input.IsSprintPressed)
+            if (!stateController.Input.GetIsSprintPressed())
             {
                 stateController.MovementStates.SwitchState(MovementStateManager.State.Walk, stateController);
                 return;

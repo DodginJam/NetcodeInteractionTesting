@@ -4,8 +4,9 @@ public abstract class MovementState : BaseState
 {
     protected bool IsMovementInputOccurring(CharacterStateController stateController)
     {
-        float verticalMovementValues = stateController.Input.MovementValues[0];
-        float horizontalMovementValues = stateController.Input.MovementValues[1];
+
+        float verticalMovementValues = stateController.Input.GetMovementValues()[0];
+        float horizontalMovementValues = stateController.Input.GetMovementValues()[1];
 
         return verticalMovementValues > 0 || verticalMovementValues < 0 || horizontalMovementValues > 0 || horizontalMovementValues < 0;
     }
@@ -19,7 +20,7 @@ public abstract class MovementState : BaseState
     /// <param name="reNormalizeMovementValues"></param>
     protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector, bool reNormalizeMovementValues = false)
     {
-        movementVector = new Vector3(stateController.Input.MovementValues[0], 0, stateController.Input.MovementValues[1]);
+        movementVector = new Vector3(stateController.Input.GetMovementValues()[0], 0, stateController.Input.GetMovementValues()[1]);
 
         if (reNormalizeMovementValues)
         {
