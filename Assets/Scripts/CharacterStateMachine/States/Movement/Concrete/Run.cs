@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class Run : MovementState
 {
-    public override void OnEnter(CharacterStateController stateController)
+    public override void OnEnter(BaseStateController stateController)
     {
 
     }
 
-    public override void OnExit(CharacterStateController stateController)
+    public override void OnExit(BaseStateController stateController)
     {
 
     }
 
-    public override void OnUpdate(CharacterStateController stateController)
+    public override void OnUpdate(BaseStateController stateController)
     {
         // Check for state transitions.
         if (IsMovementInputOccurring(stateController))

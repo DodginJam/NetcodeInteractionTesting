@@ -2,7 +2,7 @@ using UnityEngine;
 
 public abstract class MovementState : BaseState
 {
-    protected bool IsMovementInputOccurring(CharacterStateController stateController)
+    protected bool IsMovementInputOccurring(BaseStateController stateController)
     {
 
         float verticalMovementValues = stateController.Input.GetMovementValues()[0];
@@ -18,7 +18,7 @@ public abstract class MovementState : BaseState
     /// <param name="stateController"></param>
     /// <param name="movementVector"></param>
     /// <param name="reNormalizeMovementValues"></param>
-    protected virtual void MoveCharacter(float movementSpeedValue, CharacterStateController stateController, out Vector3 movementVector, bool reNormalizeMovementValues = false)
+    protected virtual void MoveCharacter(float movementSpeedValue, BaseStateController stateController, out Vector3 movementVector, bool reNormalizeMovementValues = false)
     {
         movementVector = new Vector3(stateController.Input.GetMovementValues()[0], 0, stateController.Input.GetMovementValues()[1]);
 
@@ -36,7 +36,7 @@ public abstract class MovementState : BaseState
     /// </summary>
     /// <param name="movementVector"></param>
     /// <param name="stateController"></param>
-    protected virtual void RotateCharacter(Vector3 movementVector, CharacterStateController stateController)
+    protected virtual void RotateCharacter(Vector3 movementVector, BaseStateController stateController)
     {
         Quaternion targetRotation = Quaternion.LookRotation(movementVector);
 

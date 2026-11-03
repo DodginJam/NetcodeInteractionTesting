@@ -2,9 +2,9 @@ using UnityEngine;
 
 public interface IState
 {
-    public void OnEnter(CharacterStateController stateController);
+    public void OnEnter(BaseStateController stateController);
 
-    public void OnExit(CharacterStateController stateController);
+    public void OnExit(BaseStateController stateController);
 
-    public void OnUpdate(CharacterStateController stateController);
+    public void OnUpdate(BaseStateController stateController);
 }

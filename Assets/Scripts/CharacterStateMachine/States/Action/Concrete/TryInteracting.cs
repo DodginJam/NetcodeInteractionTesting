@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class TryInteracting : ActionState
 {
-    public override void OnEnter(CharacterStateController stateController)
+    public override void OnEnter(BaseStateController stateController)
     {
 
 
     }
 
-    public override void OnExit(CharacterStateController stateController)
+    public override void OnExit(BaseStateController stateController)
     {
         
     }
 
-    public override void OnUpdate(CharacterStateController stateController)
+    public override void OnUpdate(BaseStateController stateController)
     {
         if (stateController.Interaction.GetNearestInteractiveObject(out IInteractive interactiveFound))
         {

@@ -20,6 +20,9 @@ public abstract class BaseStateController : MonoBehaviour
     public CharacterController Character
     { get; private set; }
 
+    public InteractionController Interaction
+    { get; private set; }
+
     protected abstract void InitialiseStates();
 
     protected virtual void InitialiseController()
@@ -28,5 +31,6 @@ public abstract class BaseStateController : MonoBehaviour
         Character = Utilities.FindComponentDebug<CharacterController>(this);
         MovementStates = new MovementStateManager();
         ActionStates = new ActionStateManager();
+        Interaction = Utilities.FindComponentDebug<InteractionController>(this);
     }
 }

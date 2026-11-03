@@ -19,7 +19,7 @@ public abstract class BaseStateManager<StateEnum, StateType> where StateEnum : E
     /// Exits the current state and enters the provided new state.
     /// </summary>
     /// <param name="newState"></param>
-    public void SwitchState(StateEnum newState, CharacterStateController stateController)
+    public void SwitchState(StateEnum newState, BaseStateController stateController)
     {
         CurrentState?.OnExit(stateController);
         CurrentState = States[newState];
@@ -29,7 +29,7 @@ public abstract class BaseStateManager<StateEnum, StateType> where StateEnum : E
     /// <summary>
     /// To be called ever tick the state manager is updated, calls update on the current state.
     /// </summary>
-    public void UpdateCurrentState(CharacterStateController stateController)
+    public void UpdateCurrentState(BaseStateController stateController)
     {
         CurrentState.OnUpdate(stateController);
     }

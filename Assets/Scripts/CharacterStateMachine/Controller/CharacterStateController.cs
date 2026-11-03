@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class CharacterStateController : BaseStateController
 {
-    public InteractionController Interaction
-    { get; private set; }
 
     private void Awake()
     {
@@ -41,6 +39,5 @@ public class CharacterStateController : BaseStateController
     protected override void InitialiseController()
     {
         base.InitialiseController();
-        Interaction = Utilities.FindComponentDebug<InteractionController>(this);
     }
 }
